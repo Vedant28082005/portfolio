@@ -5,7 +5,7 @@
 ## Key pages
 
 - [Home](https://vedantsutariya.com/): Profile, skills, hardware toolkit, projects and engineering timeline.
-- [Résumé (PDF)](https://vedantsutariya.com/resume.pdf): Vedant Sutariya's résumé.
+- [Resume (PDF)](https://vedantsutariya.com/resume.pdf): Vedant Sutariya's resume.
 
 ## Projects
 
