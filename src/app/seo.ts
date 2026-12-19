@@ -33,8 +33,11 @@ const person = {
 const website = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   name: NAME,
   url: `${SITE_URL}/`,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE_URL}/#person` },
 };
 
 export function normalizePath(pathname: string) {
@@ -61,8 +64,14 @@ export function getRouteMeta(pathname: string): RouteMeta {
           name: page.title,
           description: page.seoDescription,
           url,
+          mainEntityOfPage: url,
+          inLanguage: 'en',
+          keywords: page.stack.join(', '),
+          abstract: page.tagline,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
           ...(page.repo ? { codeRepository: page.repo } : {}),
           author: { '@id': `${SITE_URL}/#person` },
+          creator: { '@id': `${SITE_URL}/#person` },
         },
         {
           '@context': 'https://schema.org',

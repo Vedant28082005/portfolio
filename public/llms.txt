@@ -1,0 +1,23 @@
+# Vedant Sutariya
+
+> Vedant Sutariya is an Embedded Systems Engineer (ESP32/RTOS firmware, IoT, robotics, AI) and B.Tech ICT student at Pandit Deendayal Energy University (PDEU), Gandhinagar, India, with a Minor in Robotics, graduating 2027. Open to embedded / firmware roles: a ~6-month internship after December 2026 and full-time from 2027.
+
+## Key pages
+
+- [Home](https://vedantsutariya.com/): Profile, skills, hardware toolkit, projects and engineering timeline.
+- [Résumé (PDF)](https://vedantsutariya.com/resume.pdf): Vedant Sutariya's résumé.
+
+## Projects
+
+- [PhysAgent](https://vedantsutariya.com/projects/physagent/): MCP server for the ESP32 on ESP-IDF v5.2 and FreeRTOS, 20 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.
+- [AUTOBOT](https://vedantsutariya.com/projects/autobot/): Autonomous navigation robot on ROS2 Jazzy, TG30 LiDAR and SLAM on a Raspberry Pi 5.
+- [RPi Agent](https://vedantsutariya.com/projects/rpi-agent/): Gemini-powered agent and HMI for programming Raspberry Pi 5 GPIO pins.
+- [LLM + IoT](https://vedantsutariya.com/projects/llm-iot/): ESP32 with DHT11 sensors feeding a Flask gateway and a local Ollama LLM that summarises room conditions.
+- [IoT + ML](https://vedantsutariya.com/projects/iot-ml/): Random Forest weather classifier served by Flask from ESP32 temperature and humidity readings.
+- [Sensor Dashboard](https://vedantsutariya.com/projects/sensor-dashboard/): React dashboard plotting ENS160 and AHT21 I2C sensor data read by an Arduino over serial.
+
+## Contact
+
+- Email: vedant@vedantsutariya.com
+- GitHub: https://github.com/Vedant28082005
+- LinkedIn: https://www.linkedin.com/in/vedant-sutariya-776268285
