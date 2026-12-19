@@ -50,6 +50,8 @@ export function ProjectPage() {
         <Section title="Goal" items={page.goal} />
         <Section title="Hardware & stack" items={page.hardware} />
         <Section title="What I built" items={page.built} />
+        {page.howItWorks && <Section title="How it works" items={page.howItWorks} />}
+        {page.examples && <Section title="Example commands" items={page.examples} />}
         {page.outcome && <Section title="Status" items={page.outcome} />}
 
         <div className="flex flex-wrap gap-3 pt-4 border-t border-[#1E1E2E]">
