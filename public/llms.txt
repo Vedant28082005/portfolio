@@ -10,6 +10,9 @@
 ## Projects
 
 - [PhysAgent](https://vedantsutariya.com/projects/physagent/): MCP server for the ESP32 on ESP-IDF v5.2 and FreeRTOS, 25 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.
+- [Edge Home](https://vedantsutariya.com/projects/edge-home/): Minor project, a multimodal LLM agent for smart-home IoT running on Raspberry Pi 5, Jetson Nano and ESP32 nodes.
+- [HomeBench Model](https://vedantsutariya.com/projects/homebench/): Qwen2.5-7B-Instruct fine-tuned with LoRA on the HomeBench smart-home benchmark, benchmarked on a Raspberry Pi 5.
+- [Sign Language Translator](https://vedantsutariya.com/projects/sign-language-translator/): Live American Sign Language to speech using pretrained models, laptop first and then Raspberry Pi 5.
 - [AUTOBOT](https://vedantsutariya.com/projects/autobot/): Autonomous navigation robot on ROS2 Jazzy, TG30 LiDAR and SLAM on a Raspberry Pi 5.
 - [RPi Agent](https://vedantsutariya.com/projects/rpi-agent/): Gemini-powered agent and HMI for programming Raspberry Pi 5 GPIO pins.
 - [LLM + IoT](https://vedantsutariya.com/projects/llm-iot/): ESP32 with DHT11 sensors feeding a Flask gateway and a local Ollama LLM that summarises room conditions.
