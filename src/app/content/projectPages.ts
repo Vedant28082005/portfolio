@@ -66,18 +66,18 @@ export const PROJECT_PAGES: ProjectPage[] = [
     title: 'PhysAgent',
     seoTitle: 'PhysAgent: ESP32 MCP Server on ESP-IDF + FreeRTOS | Vedant Sutariya',
     seoDescription:
-      'PhysAgent is an MCP server for the ESP32: ESP-IDF v5.2 and FreeRTOS firmware with 20 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.',
+      'PhysAgent is an MCP server for the ESP32: ESP-IDF v5.2 and FreeRTOS firmware with 25 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.',
     tagline: 'A universal MCP server for the ESP32 · Natural language in, real-world outputs',
     goal: [
       'Make an ESP32 controllable by any AI agent or UI through one interface, so an instruction like “blink pin 2 every 3 seconds” turns into real GPIO output.',
     ],
     hardware: [
       'ESP32 running ESP-IDF v5.2 and FreeRTOS.',
-      'Peripheral driver registry covering 6 driver families (for example GPIO and motor control).',
+      'Peripheral driver registry covering 7 drivers (for example GPIO and motor control).',
       'Agent host: any laptop (Windows, macOS or Linux) running Python 3.10+ and a local Llama 3 8B model via Ollama.',
     ],
     built: [
-      'Firmware with 20 MCP tools across 6 driver families, exposed as WebSocket JSON-RPC 2.0, plus an autonomous task runtime with NVS persistence.',
+      'Firmware with 25 MCP tools across 7 drivers, exposed as WebSocket JSON-RPC 2.0, plus an autonomous task runtime with NVS persistence.',
       'A Python agent with a three-layer interface: regex fast-path, constrained JSON intent, and a deterministic dispatcher, with sandboxed host file operations.',
       'Three ways to drive the board: a terminal agent, a single-file HTML dashboard, and the raw MCP endpoint for clients such as Claude or ChatGPT.',
     ],

@@ -9,7 +9,7 @@
 
 ## Projects
 
-- [PhysAgent](https://vedantsutariya.com/projects/physagent/): MCP server for the ESP32 on ESP-IDF v5.2 and FreeRTOS, 20 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.
+- [PhysAgent](https://vedantsutariya.com/projects/physagent/): MCP server for the ESP32 on ESP-IDF v5.2 and FreeRTOS, 25 tools over WebSocket JSON-RPC, driven by a local Llama 3 agent.
 - [AUTOBOT](https://vedantsutariya.com/projects/autobot/): Autonomous navigation robot on ROS2 Jazzy, TG30 LiDAR and SLAM on a Raspberry Pi 5.
 - [RPi Agent](https://vedantsutariya.com/projects/rpi-agent/): Gemini-powered agent and HMI for programming Raspberry Pi 5 GPIO pins.
 - [LLM + IoT](https://vedantsutariya.com/projects/llm-iot/): ESP32 with DHT11 sensors feeding a Flask gateway and a local Ollama LLM that summarises room conditions.

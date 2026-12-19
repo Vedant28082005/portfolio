@@ -37,7 +37,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     statusColor: 'bg-[#00FF88]',
     title: 'PHYSAGENT',
     subtitle: 'MCP Server for the ESP32',
-    desc: 'ESP-IDF v5.2 + FreeRTOS firmware exposing 20 MCP tools over WebSocket JSON-RPC, driven in plain English by a local Llama 3 agent.',
+    desc: 'ESP-IDF v5.2 + FreeRTOS firmware exposing 25 MCP tools over WebSocket JSON-RPC, driven in plain English by a local Llama 3 agent.',
     stack: ['ESP-IDF', 'FreeRTOS', 'ESP32', 'MCP', 'Python', 'Ollama'],
     repo: 'https://github.com/Vedant28082005/physagent',
   },
