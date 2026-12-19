@@ -1,4 +1,4 @@
-// Facts here come only from the resume, the existing site copy, and the public PhysAgent README.
+// Facts here come only from the resume, the existing site copy, the public PhysAgent README, and the owner's own project notes.
 export interface ProjectPage {
   slug: string;
   title: string;
@@ -16,6 +16,62 @@ export interface ProjectPage {
 }
 
 export const PROJECT_PAGES: ProjectPage[] = [
+  {
+    slug: 'edge-home',
+    title: 'Edge Home',
+    seoTitle: 'Edge Home: Local LLM Smart-Home Agent on Raspberry Pi 5 | Vedant Sutariya',
+    seoDescription:
+      'Edge Home is a college minor project: a multimodal LLM agent for smart-home IoT that runs on Raspberry Pi 5 edge hardware, with voice, vision and ESP32 nodes.',
+    tagline: 'Multimodal LLM agent for smart-home IoT, running on the edge · Minor project · In progress',
+    goal: [
+      'Build an LLM-enabled multimodal agentic AI framework for smart-home IoT that runs on local edge hardware, benchmarked against the HomeBench metrics.',
+    ],
+    hardware: [
+      'Raspberry Pi 5 (8GB): LLM, agent, MCP server and dashboard backend.',
+      'Raspberry Pi 5 (4GB): Qwen3-VL-2B vision-language model (Q4_K_M) and whisper.cpp speech-to-text.',
+      'Jetson Nano (4GB): YOLO object detection.',
+      'ESP32 nodes (Arduino + FreeRTOS), designed to be added or removed modularly. All nodes connected over Tailscale.',
+    ],
+    built: [
+      'Simulated the full setup with stock Qwen2.5-7B doing tool calling on a laptop and on a Raspberry Pi 5.',
+      'Benchmarked small vision-language models on a PC and chose Qwen3-VL-2B for the 4GB Pi.',
+      'Scoped the fine-tuning work to the weakest HomeBench category (invalid multi-device commands). A React + Tailwind dashboard and an Android app are the control surfaces.',
+    ],
+    outcome: ['Status: in progress. Testing the vision model on the Pi and the fine-tuning are the current work.'],
+    stack: ['Raspberry Pi 5', 'Qwen2.5', 'Qwen3-VL', 'whisper.cpp', 'YOLO', 'ESP32', 'React', 'Tailscale'],
+  },
+  {
+    slug: 'homebench',
+    title: 'HomeBench Model',
+    seoTitle: 'HomeBench: LoRA-Tuned Qwen2.5-7B for Smart-Home Commands | Vedant Sutariya',
+    seoDescription:
+      'Qwen2.5-7B-Instruct fine-tuned with LoRA on the HomeBench smart-home benchmark, then quantized and benchmarked on a Raspberry Pi 5 (8GB) for edge deployment.',
+    tagline: 'Fine-tuned smart-home LLM for edge deployment · In progress',
+    goal: ['Make an open LLM better at following smart-home instructions, measured on HomeBench, and run it on edge hardware.'],
+    hardware: ['Raspberry Pi 5 (8GB) used to benchmark the quantized model.'],
+    built: [
+      'Fine-tuned Qwen2.5-7B-Instruct on HomeBench (the ACL 2025 smart-home instruction benchmark) with LoRA supervised fine-tuning.',
+      'Quantized the model and benchmarked it on a Raspberry Pi 5.',
+    ],
+    outcome: ['Status: evaluating edge deployment of the quantized model. It feeds the Edge Home project.'],
+    stack: ['Qwen2.5', 'LoRA', 'HomeBench', 'Quantization', 'Raspberry Pi 5'],
+  },
+  {
+    slug: 'sign-language-translator',
+    title: 'Sign Language Translator',
+    seoTitle: 'Sign Language Translator: Live ASL to Speech | Vedant Sutariya',
+    seoDescription:
+      'A live American Sign Language to audio translator that recognises whole signs with pretrained models, built on a laptop first and then moved to a Raspberry Pi 5.',
+    tagline: 'Live ASL to speech · In progress',
+    goal: ['Translate signed words into spoken audio in real time.'],
+    hardware: ['Laptop first, then a Raspberry Pi 5 (4GB or 8GB).'],
+    built: [
+      'Chose American Sign Language and word-level sign recognition. An earlier letter-by-letter (fingerspelling) attempt was unreliable.',
+      'Building the pipeline around existing pretrained models with a general vocabulary, with no training from scratch.',
+    ],
+    outcome: ['Status: in progress. The laptop version comes first.'],
+    stack: ['ASL', 'Pretrained models', 'Raspberry Pi 5', 'Edge AI'],
+  },
   {
     slug: 'sensor-dashboard',
     title: 'Sensor Dashboard',

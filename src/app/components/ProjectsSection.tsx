@@ -4,12 +4,14 @@ import { Github, FileText } from 'lucide-react';
 import { getProjects, DEFAULT_PROJECTS, type Project } from '../admin/projectsStore';
 
 const overlayClass = 'absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]';
+const FEATURED = 4;
 const actionClass =
   'relative z-20 flex items-center gap-2 px-3 py-1.5 border border-[#1E1E2E] rounded-md text-[#6B7280] hover:text-[#00D4FF] hover:border-[#00D4FF] transition-colors font-label text-xs active:scale-95';
 
 export function ProjectsSection() {
   // Start from defaults so server HTML and first client render match; apply admin edits after mount.
   const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     const refresh = () => setProjects(getProjects());
@@ -37,7 +39,7 @@ export function ProjectsSection() {
             return (
               <div
                 key={project.slug ?? idx}
-                className="w-full max-w-5xl bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden group relative transition-all duration-300"
+                className={`w-full max-w-5xl bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden group relative transition-all duration-300 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
               >
                 {/* Whole-card click target: repo if there is one, otherwise the case study */}
                 {project.repo ? (
@@ -101,6 +103,16 @@ export function ProjectsSection() {
               </div>
             );
           })}
+          {projects.length > FEATURED && (
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className={`${actionClass} px-5 py-2.5 text-sm`}
+            >
+              {showAll ? 'Show fewer projects' : `Show all ${projects.length} projects`}
+            </button>
+          )}
         </div>
       </div>
     </section>
