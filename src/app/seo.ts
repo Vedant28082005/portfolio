@@ -20,7 +20,14 @@ const person = {
   email: 'vedant@vedantsutariya.com',
   jobTitle: ROLE,
   description: HOME_DESCRIPTION,
-  image: `${SITE_URL}/og-image.png`,
+  image: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/vedant-sutariya.jpg`,
+    contentUrl: `${SITE_URL}/vedant-sutariya.jpg`,
+    width: 400,
+    height: 400,
+    caption: 'Portrait of Vedant Sutariya, Embedded Systems Engineer',
+  },
   knowsAbout: ['Embedded C', 'ESP32', 'RTOS', 'Zephyr', 'ROS2', 'IoT'],
   alumniOf: {
     '@type': 'CollegeOrUniversity',

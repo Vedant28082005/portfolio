@@ -2,6 +2,10 @@
 
 > Vedant Sutariya is an Embedded Systems Engineer (ESP32/RTOS firmware, IoT, robotics, AI) and B.Tech ICT student at Pandit Deendayal Energy University (PDEU), Gandhinagar, India, with a Minor in Robotics, graduating 2027. Open to embedded / firmware roles: a ~6-month internship after December 2026 and full-time from 2027.
 
+## Profile photo
+
+- [Headshot](https://vedantsutariya.com/vedant-sutariya.jpg): Square 400x400 portrait of Vedant Sutariya (the only official photo of him on this site).
+
 ## Key pages
 
 - [Home](https://vedantsutariya.com/): Profile, skills, hardware toolkit, projects and engineering timeline.
