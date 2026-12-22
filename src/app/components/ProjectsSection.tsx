@@ -14,6 +14,14 @@ export function ProjectsSection() {
   const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem('projects_show_all') === '1') setShowAll(true);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
     const refresh = () => setProjects(getProjects());
     refresh();
     window.addEventListener('projects-updated', refresh);
@@ -41,8 +49,10 @@ export function ProjectsSection() {
                 key={project.slug ?? idx}
                 className={`w-full max-w-5xl bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden group relative transition-all duration-300 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
               >
-                {/* Whole-card click target: repo if there is one, otherwise the case study */}
-                {project.repo ? (
+                {/* Whole-card click target: the details page when there is one, otherwise the repo */}
+                {casePath ? (
+                  <Link to={casePath} className={overlayClass} aria-label={`${project.title} project details`} />
+                ) : project.repo ? (
                   <a
                     href={project.repo}
                     target="_blank"
@@ -50,8 +60,6 @@ export function ProjectsSection() {
                     className={overlayClass}
                     aria-label={`${project.title} on GitHub`}
                   />
-                ) : casePath ? (
-                  <Link to={casePath} className={overlayClass} aria-label={`${project.title} project details`} />
                 ) : null}
 
                 <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_15px_rgba(0,212,255,0.8)]" />
@@ -99,7 +107,15 @@ export function ProjectsSection() {
           {projects.length > FEATURED && (
             <button
               type="button"
-              onClick={() => setShowAll((v) => !v)}
+              onClick={() => {
+                const next = !showAll;
+                setShowAll(next);
+                try {
+                  sessionStorage.setItem('projects_show_all', next ? '1' : '0');
+                } catch {
+                  // ignore
+                }
+              }}
               aria-expanded={showAll}
               className={`${actionClass} px-5 py-2.5 text-sm`}
             >
