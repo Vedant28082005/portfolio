@@ -16,7 +16,7 @@ export function AboutSection() {
               B.Tech ICT student at PDEU (CGPA 8.86) with a Minor in Robotics. I work across embedded systems, IoT, and AI — from writing AVR C firmware and wiring I2C sensors to building Gemini-powered agents and deploying ML classifiers on edge hardware.
             </p>
             <p className="font-body text-base md:text-lg text-[#F0F0FF] leading-relaxed">
-              Frontend Development Intern at Webytude Web Solutions (2026). Hackathon winner — 1st place at PDEU's IoT with Deep Learning hackathon.
+              Hackathon winner — 1st place at PDEU's IoT with Deep Learning hackathon.
             </p>
             <p className="font-body text-base md:text-lg text-[#F0F0FF] leading-relaxed">
               <a
