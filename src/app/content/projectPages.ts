@@ -296,13 +296,6 @@ export const PROJECT_PAGES: ProjectPage[] = [
       'A Python agent with a three-layer interface: regex fast-path, constrained JSON intent, and a deterministic dispatcher, with sandboxed host file operations.',
       'Three ways to drive the board: a terminal agent, a single-file HTML dashboard, and the raw MCP endpoint for clients such as Claude or ChatGPT.',
     ],
-    howItWorks: [
-      'The ESP32 runs an MCP server in firmware and listens for JSON-RPC 2.0 over a single WebSocket on port 8765. Any MCP-aware client (Claude, ChatGPT, a local Llama, a Python script or a browser dashboard) can connect and call the board’s tools.',
-      'Layer 1 of the agent is a regex fast-path that handles common commands instantly. Layer 2 sends anything else to a local Llama 3 8B model through Ollama, which only emits strict JSON intent and never calls tools directly. Layer 3 is a deterministic Python dispatcher that builds every tool call and sends it to the ESP32.',
-      'Peripherals are added through a driver registry in the firmware. A driver has a name, a version, an optional init hook and a table of tools, and adding a new peripheral means adding one file without touching the dispatcher or manifest.',
-      'Autonomous tasks such as blinking a pin on a schedule are deployed to the board’s task runtime and persisted in NVS, so they survive a power cycle.',
-      'Host file tools (saving CSV logs, notes) are sandboxed to a single workspace directory, and shell execution is deliberately not exposed to the agent.',
-    ],
     examples: [
       '“blink pin 2 every 3 seconds with 500ms on time”',
       '“read sensors 10 times” (AHT21 and ENS160 over I2C)',
