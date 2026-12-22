@@ -51,16 +51,6 @@ const timeline = [
     items: ['Arduino', 'ENS160', 'AHT21', 'React', 'Vite'],
     desc: 'Team project: React dashboard reading ENS160 + AHT21 I2C sensor data from Arduino over serial, rendering live timestamped graphs.',
   },
-  {
-    year: 'May 2026',
-    dotColor: 'bg-[#00FF88]',
-    glowColor: 'shadow-[0_0_12px_#00FF88]',
-    labelColor: 'text-[#00FF88]',
-    borderColor: 'border-[#00FF88]/30',
-    title: 'Frontend Internship — Webytude',
-    items: ['React', 'JavaScript', 'HTML/CSS', '3D Physics Simulator'],
-    desc: 'Frontend Development Intern at Webytude Web Solutions. Built a 3D Physics Simulator as the capstone project.',
-  },
 ];
 
 export function EngineeringJourneySection() {
