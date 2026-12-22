@@ -57,15 +57,7 @@ export function ProjectsSection() {
                 <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_15px_rgba(0,212,255,0.8)]" />
 
                 <div className="p-6 sm:p-8 md:p-10">
-                  <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6 flex-wrap">
-                    <div className="font-label text-xs tracking-widest text-[#6B7280] flex items-center">
-                      STATUS:
-                      <span className="flex items-center ml-2 text-white bg-[#1E1E2E] px-2 py-1 rounded">
-                        <span className={`w-2 h-2 rounded-full mr-2 ${project.statusColor} ${project.status === 'ACTIVE' ? 'animate-pulse' : ''}`} />
-                        {project.status}
-                      </span>
-                    </div>
-
+                  <div className="flex items-center justify-end gap-3 mb-5 sm:mb-6 flex-wrap">
                     <div className="flex items-center gap-2">
                       {casePath && (
                         <Link to={casePath} className={actionClass}>
