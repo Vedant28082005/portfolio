@@ -27,25 +27,25 @@ export function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] flex items-center justify-center px-4"
+    <div className="min-h-screen bg-[#0C0C0E] flex items-center justify-center px-4"
       style={{
         backgroundImage:
-          'linear-gradient(to right, rgba(0,212,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,212,255,0.04) 1px, transparent 1px)',
+          'linear-gradient(to right, rgba(224,60,69,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(224,60,69,0.04) 1px, transparent 1px)',
         backgroundSize: '40px 40px',
       }}
     >
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-[#00D4FF] bg-[#111118] mb-4 shadow-[0_0_20px_rgba(0,212,255,0.25)]">
-            <Terminal className="w-6 h-6 text-[#00D4FF]" />
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-[#E03C45] bg-[#141417] mb-4">
+            <Terminal className="w-6 h-6 text-[#E03C45]" />
           </div>
-          <h1 className="font-mono font-bold text-2xl text-[#F0F0FF] tracking-tight">ADMIN ACCESS</h1>
+          <h1 className="font-mono font-bold text-2xl text-[#F4F4F5] tracking-tight">ADMIN ACCESS</h1>
           <p className="font-mono text-xs text-[#6B7280] mt-1 tracking-widest">PORTFOLIO CONTROL PANEL</p>
         </div>
 
         {/* Card */}
-        <div className="bg-[#111118] border border-[#1E1E2E] rounded-2xl p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+        <div className="bg-[#141417] border border-[#27272C] rounded-2xl p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Username */}
             <div>
@@ -59,7 +59,7 @@ export function AdminLogin() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter user ID"
-                  className="w-full bg-[#0A0A0F] border border-[#1E1E2E] rounded-lg pl-10 pr-4 py-3 text-[#F0F0FF] font-mono text-sm placeholder-[#3a3a4a] focus:outline-none focus:border-[#00D4FF] focus:shadow-[0_0_10px_rgba(0,212,255,0.15)] transition-all"
+                  className="w-full bg-[#0C0C0E] border border-[#27272C] rounded-lg pl-10 pr-4 py-3 text-[#F4F4F5] font-mono text-sm placeholder-[#3F3F46] focus:outline-none focus:border-[#E03C45] focus:shadow-[0_0_10px_rgba(224,60,69,0.15)] transition-all"
                   autoComplete="username"
                   required
                 />
@@ -78,14 +78,14 @@ export function AdminLogin() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full bg-[#0A0A0F] border border-[#1E1E2E] rounded-lg pl-10 pr-12 py-3 text-[#F0F0FF] font-mono text-sm placeholder-[#3a3a4a] focus:outline-none focus:border-[#00D4FF] focus:shadow-[0_0_10px_rgba(0,212,255,0.15)] transition-all"
+                  className="w-full bg-[#0C0C0E] border border-[#27272C] rounded-lg pl-10 pr-12 py-3 text-[#F4F4F5] font-mono text-sm placeholder-[#3F3F46] focus:outline-none focus:border-[#E03C45] focus:shadow-[0_0_10px_rgba(224,60,69,0.15)] transition-all"
                   autoComplete="current-password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#00D4FF] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#E03C45] transition-colors"
                   aria-label="Toggle password visibility"
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -104,11 +104,11 @@ export function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#00D4FF] text-[#0A0A0F] font-mono font-bold text-sm py-3 rounded-lg hover:bg-[#00b8d9] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+              className="w-full bg-[#E03C45] text-[#0C0C0E] font-mono font-bold text-sm py-3 rounded-lg hover:bg-[#C42B35] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-[#0A0A0F] border-t-transparent rounded-full animate-spin" />
+                  <span className="w-4 h-4 border-2 border-[#0C0C0E] border-t-transparent rounded-full animate-spin" />
                   AUTHENTICATING...
                 </>
               ) : (
@@ -119,7 +119,7 @@ export function AdminLogin() {
         </div>
 
         {/* Footer */}
-        <p className="text-center font-mono text-xs text-[#3a3a4a] mt-6">
+        <p className="text-center font-mono text-xs text-[#3F3F46] mt-6">
           Vedant Sutariya · Portfolio Admin
         </p>
       </div>

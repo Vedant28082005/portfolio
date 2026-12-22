@@ -2,38 +2,15 @@ import React from 'react';
 
 export function Footer() {
   return (
-    <footer className="bg-[#0A0A0F] border-t border-[#1E1E2E] py-10 sm:py-12">
-      <div className="container mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 text-center md:text-left">
-
+    <footer className="bg-[#141414] text-white">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="font-display font-bold text-[#F0F0FF] tracking-wider mb-1">
-            VEDANT SUTARIYA
-          </div>
-          <div className="font-label text-xs text-[#00D4FF]">
-            Embedded Systems Engineer · AI · Robotics
-          </div>
-          <div className="font-label text-xs text-[#6B7280] mt-1">
-            vedantsutariya.com
-          </div>
+          <div className="font-display font-extrabold tracking-tight">Vedant Sutariya</div>
+          <div className="font-display text-xs text-white/60 mt-1">Embedded Systems Engineer · AI · Robotics · vedantsutariya.com</div>
         </div>
-
-        <div>
-          <div className="font-label text-xs text-[#6B7280]">
-            Built with: Vite · React · Tailwind · Cloudflare
-          </div>
-        </div>
-
-        <div className="md:text-right">
-          <div className="font-label text-xs text-[#6B7280] mb-1 flex items-center justify-center md:justify-end gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00FF88]" />
-            All systems operational
-          </div>
-          <div className="font-label text-xs text-[#6B7280]">
-            © {new Date().getFullYear()}
-          </div>
-        </div>
-
+        <div className="font-display text-xs text-white/60">© {new Date().getFullYear()}</div>
       </div>
+      <div className="h-1 bg-[#C8102E]" />
     </footer>
   );
 }
