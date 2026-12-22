@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 import { ArrowDown, ArrowLeft, ArrowRight, Github, Mail } from 'lucide-react';
 import { getProjectPage } from '../content/projectPages';
 import { MAILTO } from '../site';
@@ -68,13 +68,13 @@ export function ProjectPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0F] text-[#F0F0FF]">
       <main className="container mx-auto px-4 sm:px-6 max-w-3xl pt-8 pb-16 sm:pt-12 sm:pb-24">
-        <a
-          href="/#projects"
+        <Link
+          to={{ pathname: '/', hash: '#projects' }}
           className="inline-flex items-center gap-2 font-label text-xs text-[#6B7280] hover:text-[#00D4FF] transition-colors mb-8"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           All projects · Vedant Sutariya
-        </a>
+        </Link>
 
         <h1 className="font-display font-bold text-3xl sm:text-5xl text-[#F0F0FF] tracking-tight mb-3">{page.title}</h1>
         <p className="font-heading text-[#00D4FF] text-sm sm:text-base mb-8">{page.tagline}</p>
