@@ -3,10 +3,10 @@ import { Link } from 'react-router';
 import { Github, FileText } from 'lucide-react';
 import { getProjects, DEFAULT_PROJECTS, type Project } from '../admin/projectsStore';
 
-const overlayClass = 'absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]';
+const overlayClass = 'absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03C45]';
 const FEATURED = 4;
 const actionClass =
-  'relative z-20 flex items-center gap-2 px-3 py-1.5 border border-[#1E1E2E] rounded-md text-[#6B7280] hover:text-[#00D4FF] hover:border-[#00D4FF] transition-colors font-label text-xs active:scale-95';
+  'relative z-20 flex items-center gap-2 px-3 py-1.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors font-label text-xs active:scale-95';
 
 export function ProjectsSection() {
   // Start from defaults so server HTML and first client render match; apply admin edits after mount.
@@ -33,10 +33,10 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-16 sm:py-24 bg-[#0A0A0F]">
+    <section id="projects" className="py-16 sm:py-24 bg-[#0C0C0E]">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="mb-10 sm:mb-16 text-center">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-[#F0F0FF] inline-block border-b-2 border-[#00D4FF] pb-2 shadow-[0_4px_15px_rgba(0,212,255,0.2)]">
+          <h2 className="font-heading uppercase text-3xl md:text-4xl text-[#F4F4F5] inline-block border-b-2 border-[#E03C45] pb-2 shadow-[0_4px_15px_rgba(224,60,69,0.2)]">
             PROJECTS
           </h2>
         </div>
@@ -47,7 +47,7 @@ export function ProjectsSection() {
             return (
               <div
                 key={project.slug ?? idx}
-                className={`w-full max-w-5xl bg-[#111118] border border-[#1E1E2E] rounded-2xl overflow-hidden group relative transition-all duration-300 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
+                className={`w-full max-w-5xl bg-[#141417] border border-[#27272C] rounded-2xl overflow-hidden group relative transition-all duration-300 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
               >
                 {/* Whole-card click target: the details page when there is one, otherwise the repo */}
                 {casePath ? (
@@ -62,15 +62,15 @@ export function ProjectsSection() {
                   />
                 ) : null}
 
-                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_15px_rgba(0,212,255,0.8)]" />
+                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#E03C45] opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div className="p-5 sm:p-7 md:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-3">
                     <div className="min-w-0">
-                      <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F0F0FF] mb-1 break-words">
+                      <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F4F4F5] mb-1 break-words">
                         {project.title}
                       </h3>
-                      <div className="font-heading text-[#00D4FF] text-sm">
+                      <div className="font-heading text-[#E03C45] text-sm">
                         {project.subtitle}
                       </div>
                     </div>
@@ -95,7 +95,7 @@ export function ProjectsSection() {
 
                   <div className="flex flex-wrap gap-2">
                     {project.stack.map((tech, tIdx) => (
-                      <span key={tIdx} className="font-label text-xs text-[#6B7280] border border-[#1E1E2E] bg-[#0A0A0F] px-3 py-1 rounded-md">
+                      <span key={tIdx} className="font-label text-xs text-[#6B7280] border border-[#27272C] bg-[#0C0C0E] px-3 py-1 rounded-md">
                         {tech}
                       </span>
                     ))}

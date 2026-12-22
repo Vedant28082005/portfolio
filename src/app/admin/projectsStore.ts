@@ -14,7 +14,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'edge-home',
     status: 'BUILDING',
-    statusColor: 'bg-[#FF6B2B]',
+    statusColor: 'bg-[#C9A15B]',
     title: 'EDGE HOME',
     subtitle: 'Multimodal LLM Agent for Smart-Home IoT',
     desc: "Minor project: a smart-home assistant that runs on local hardware instead of the cloud. A language model on a Raspberry Pi 5 handles commands, a second Pi adds voice and vision, a Jetson Nano runs YOLO, and ESP32 nodes control the devices.",
@@ -24,7 +24,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'physagent',
     status: 'ACTIVE',
-    statusColor: 'bg-[#00FF88]',
+    statusColor: 'bg-[#D4D4D8]',
     title: 'PHYSAGENT',
     subtitle: 'MCP Server for the ESP32',
     desc: "Flash an ESP32 once and any AI agent can control it. Firmware on ESP-IDF v5.2 and FreeRTOS exposes 25 MCP tools over WebSocket JSON-RPC, and a local Llama 3 agent turns plain English like “blink pin 2 every 3 seconds” into real GPIO output.",
@@ -34,7 +34,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'autobot',
     status: 'BUILDING',
-    statusColor: 'bg-[#FF6B2B]',
+    statusColor: 'bg-[#C9A15B]',
     title: 'AUTOBOT',
     subtitle: 'Autonomous Navigation Platform',
     desc: "A small autonomous robot that maps its surroundings. ROS2 Jazzy with a TG30 LiDAR and SLAM runs on a Raspberry Pi 5, with odometry sync and motor control via PWMA/PWMB. OpenManipulator-X arm integration is in progress.",
@@ -44,7 +44,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'homebench',
     status: 'IN PROGRESS',
-    statusColor: 'bg-[#FF6B2B]',
+    statusColor: 'bg-[#C9A15B]',
     title: 'HOMEBENCH MODEL',
     subtitle: 'Fine-Tuned Smart-Home LLM',
     desc: "Qwen2.5-7B-Instruct fine-tuned with LoRA on HomeBench, an ACL 2025 smart-home instruction benchmark. The model is then quantized and benchmarked on a Raspberry Pi 5 to test edge deployment.",
@@ -54,7 +54,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'sign-language-translator',
     status: 'IN PROGRESS',
-    statusColor: 'bg-[#FF6B2B]',
+    statusColor: 'bg-[#C9A15B]',
     title: 'SIGN LANGUAGE TRANSLATOR',
     subtitle: 'Live ASL to Speech',
     desc: "A live American Sign Language to speech translator. It recognises whole signs as words using pretrained models, with no training from scratch, and is built on a laptop first before moving to a Raspberry Pi 5.",
@@ -122,9 +122,9 @@ export function saveProjects(projects: Project[]) {
 }
 
 export const STATUS_OPTIONS = [
-  { label: 'ACTIVE',      color: 'bg-[#00FF88]' },
-  { label: 'BUILDING',    color: 'bg-[#FF6B2B]' },
-  { label: 'IN PROGRESS', color: 'bg-[#FF6B2B]' },
+  { label: 'ACTIVE',      color: 'bg-[#D4D4D8]' },
+  { label: 'BUILDING',    color: 'bg-[#C9A15B]' },
+  { label: 'IN PROGRESS', color: 'bg-[#C9A15B]' },
   { label: 'SHIPPED',     color: 'bg-[#6B7280]' },
   { label: 'PAUSED',      color: 'bg-[#6B7280]' },
 ];

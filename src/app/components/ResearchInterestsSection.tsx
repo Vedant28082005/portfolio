@@ -14,11 +14,11 @@ const interests = [
 
 export function ResearchInterestsSection() {
   return (
-    <section className="py-16 sm:py-24 bg-[#0A0A0F]">
+    <section className="py-16 sm:py-24 bg-[#0C0C0E]">
       <div className="container mx-auto px-4 sm:px-6">
 
         <div className="mb-10 sm:mb-14">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-[#F0F0FF] inline-block border-b-2 border-[#00D4FF] pb-2">
+          <h2 className="font-heading uppercase text-3xl md:text-4xl text-[#F4F4F5] inline-block border-b-2 border-[#E03C45] pb-2">
             RESEARCH INTERESTS
           </h2>
           <p className="font-body text-[#6B7280] mt-4 text-base sm:text-lg">
@@ -30,11 +30,11 @@ export function ResearchInterestsSection() {
           {interests.map((item, idx) => (
             <div
               key={idx}
-              className="bg-[#111118] border border-[#1E1E2E] rounded-xl p-4 sm:p-5 hover:border-[#00D4FF]/30 transition-colors group"
+              className="bg-[#141417] border border-[#27272C] rounded-xl p-4 sm:p-5 hover:border-[#E03C45]/30 transition-colors group"
             >
               <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] flex-shrink-0" />
-                <div className="font-label text-sm text-[#F0F0FF] group-hover:text-[#00D4FF] transition-colors">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#E03C45] flex-shrink-0" />
+                <div className="font-label text-sm text-[#F4F4F5] group-hover:text-[#E03C45] transition-colors">
                   {item.label}
                 </div>
               </div>

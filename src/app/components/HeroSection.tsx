@@ -30,7 +30,7 @@ export function HeroSection() {
           onClick={() => setLightboxOpen(false)}
         >
           <button
-            className="absolute top-4 right-4 text-white bg-[#111118] border border-[#1E1E2E] rounded-full p-2 hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
+            className="absolute top-4 right-4 text-white bg-[#141417] border border-[#27272C] rounded-full p-2 hover:border-[#E03C45] hover:text-[#E03C45] transition-colors"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close"
           >
@@ -43,7 +43,7 @@ export function HeroSection() {
             <img
               src={profileImg}
               alt="Portrait of Vedant Sutariya, Embedded Systems Engineer"
-              className="w-full h-full object-cover rounded-2xl border-2 border-[#00D4FF] shadow-[0_0_40px_rgba(0,212,255,0.35)]"
+              className="w-full h-full object-cover rounded-2xl border-2 border-[#E03C45]"
             />
           </div>
         </div>
@@ -54,7 +54,7 @@ export function HeroSection() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: 'linear-gradient(to right, rgba(0, 212, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 212, 255, 0.05) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(to right, rgba(224,60,69, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(224,60,69, 0.05) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
         }}
       />
@@ -67,37 +67,37 @@ export function HeroSection() {
             <div className="space-y-4 sm:space-y-6">
               <button
                 onClick={() => setLightboxOpen(true)}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#00D4FF] shadow-[0_0_15px_rgba(0,212,255,0.4)] cursor-pointer hover:shadow-[0_0_25px_rgba(0,212,255,0.7)] hover:scale-105 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#00D4FF] focus:ring-offset-2 focus:ring-offset-[#0A0A0F]"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E03C45] cursor-pointer hover:shadow-[0_0_25px_rgba(224,60,69,0.7)] hover:scale-105 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#E03C45] focus:ring-offset-2 focus:ring-offset-[#0C0C0E]"
                 aria-label="View profile photo"
               >
                 <ImageWithFallback src={profileImg} alt="Portrait of Vedant Sutariya, Embedded Systems Engineer" className="w-full h-full object-cover" />
               </button>
 
               <div>
-                <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F0F0FF] tracking-tight leading-none">
+                <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F4F4F5] tracking-tight leading-none">
                   VEDANT <br /> SUTARIYA
                   <span className="sr-only"> — Embedded Systems Engineer</span>
                 </h1>
-                <div className="w-20 sm:w-24 h-[2px] bg-[#00D4FF] mt-4 sm:mt-6" />
+                <div className="w-20 sm:w-24 h-[2px] bg-[#E03C45] mt-4 sm:mt-6" />
               </div>
 
-              <div className="font-heading text-base sm:text-lg md:text-xl text-[#00D4FF]">
+              <div className="font-heading text-base sm:text-lg md:text-xl text-[#E03C45]">
                 Embedded Systems Engineer · AI · Robotics
               </div>
 
               <div className="space-y-2">
-                <span className="inline-flex items-center gap-2 font-label text-xs sm:text-sm text-[#00FF88] bg-[#00FF88]/10 border border-[#00FF88]/30 px-3 py-1.5 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-[#00FF88] animate-pulse flex-shrink-0" />
+                <span className="inline-flex items-center gap-2 font-label text-xs sm:text-sm text-[#D4D4D8] bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 px-3 py-1.5 rounded-full">
+                  <span className="w-2 h-2 rounded-full bg-[#D4D4D8] animate-pulse flex-shrink-0" />
                   {AVAILABILITY_BADGE}
                 </span>
-                <p className="font-body text-sm sm:text-base text-[#F0F0FF]/80 max-w-xl leading-relaxed">
+                <p className="font-body text-sm sm:text-base text-[#F4F4F5]/80 max-w-xl leading-relaxed">
                   {AVAILABILITY_TEXT}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <div className="font-label text-xs sm:text-sm text-[#F0F0FF] bg-[#111118] border border-[#1E1E2E] inline-flex items-start sm:items-center px-3 sm:px-4 py-2 rounded-md max-w-full">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6B2B] mr-2 sm:mr-3 mt-1 sm:mt-0 flex-shrink-0" />
+                <div className="font-label text-xs sm:text-sm text-[#F4F4F5] bg-[#141417] border border-[#27272C] inline-flex items-start sm:items-center px-3 sm:px-4 py-2 rounded-md max-w-full">
+                  <span className="w-2 h-2 rounded-full bg-[#C9A15B] mr-2 sm:mr-3 mt-1 sm:mt-0 flex-shrink-0" />
                   <span className="leading-relaxed">B.Tech ICT @ PDEU · Major: ICT · Minor: Robotics</span>
                 </div>
                 <div className="font-label text-xs sm:text-sm text-[#6B7280] block mt-2">
@@ -109,7 +109,7 @@ export function HeroSection() {
             <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
               <a
                 href={MAILTO}
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#00D4FF] text-[#0A0A0F] font-label text-sm font-semibold rounded-md hover:bg-[#00b8d9] transition-colors"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#E03C45] text-[#0C0C0E] font-label text-sm font-semibold rounded-md hover:bg-[#C42B35] transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 Hire me
@@ -118,7 +118,7 @@ export function HeroSection() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#00D4FF] text-[#00D4FF] font-label text-sm rounded-md hover:bg-[#00D4FF]/10 transition-colors"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#E03C45] text-[#E03C45] font-label text-sm rounded-md hover:bg-[#E03C45]/10 transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 View Resume (PDF)
@@ -126,7 +126,7 @@ export function HeroSection() {
               <a
                 href="/resume.pdf"
                 download
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#00D4FF] text-[#00D4FF] font-label text-sm rounded-md hover:bg-[#00D4FF]/10 transition-colors"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#E03C45] text-[#E03C45] font-label text-sm rounded-md hover:bg-[#E03C45]/10 transition-colors"
               >
                 <Download className="w-4 h-4" />
                 Download
@@ -136,7 +136,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Vedant Sutariya on GitHub"
-                className="flex items-center justify-center p-2.5 border border-[#1E1E2E] rounded-md text-[#6B7280] hover:text-[#00D4FF] hover:border-[#00D4FF] transition-colors"
+                className="flex items-center justify-center p-2.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors"
               >
                 <Github className="w-5 h-5" />
               </a>
@@ -145,7 +145,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Vedant Sutariya on LinkedIn"
-                className="flex items-center justify-center p-2.5 border border-[#1E1E2E] rounded-md text-[#6B7280] hover:text-[#00D4FF] hover:border-[#00D4FF] transition-colors"
+                className="flex items-center justify-center p-2.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
@@ -154,11 +154,10 @@ export function HeroSection() {
 
           {/* Right Column — Terminal */}
           <div className="lg:col-span-5 relative w-full">
-            <div className="absolute -inset-4 bg-[#00D4FF] opacity-10 blur-2xl rounded-full" />
 
-            <div className="relative bg-[#111118] border border-[#00D4FF] rounded-lg shadow-[inset_0_0_20px_rgba(0,212,255,0.15)] overflow-hidden">
+            <div className="relative bg-[#141417] border border-[#E03C45] rounded-lg shadow-[inset_0_0_20px_rgba(224,60,69,0.15)] overflow-hidden">
               {/* Terminal Header */}
-              <div className="bg-[#0D0D14] px-4 py-3 flex items-center gap-2 border-b border-[#1E1E2E]">
+              <div className="bg-[#0F0F12] px-4 py-3 flex items-center gap-2 border-b border-[#27272C]">
                 <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
                 <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
                 <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
@@ -166,7 +165,7 @@ export function HeroSection() {
               </div>
 
               {/* Terminal Body */}
-              <div className="p-4 sm:p-6 font-heading text-xs sm:text-sm text-[#00FF88] leading-relaxed space-y-2 overflow-x-auto">
+              <div className="p-4 sm:p-6 font-heading text-xs sm:text-sm text-[#D4D4D8] leading-relaxed space-y-2 overflow-x-auto">
                 <div><span className="text-[#6B7280]">$</span> phys-agent status --verbose</div>
                 <div className="flex justify-between gap-2 min-w-0">
                   <span className="truncate">[OK] ESP32 Node #1</span>
@@ -184,8 +183,8 @@ export function HeroSection() {
                   <span className="truncate">[OK] MCP Server</span>
                   <span className="text-white flex-shrink-0">ACTIVE</span>
                 </div>
-                <div className="text-[#00D4FF] text-xs sm:text-sm break-all">&gt; Temp: 31.4°C | Humidity: 68% | eCO2: 412ppm</div>
-                <div className="text-[#00D4FF] text-xs sm:text-sm">&gt; Bearing FFT: [Normal] Kurtosis=2.1 OK</div>
+                <div className="text-[#E03C45] text-xs sm:text-sm break-all">&gt; Temp: 31.4°C | Humidity: 68% | eCO2: 412ppm</div>
+                <div className="text-[#E03C45] text-xs sm:text-sm">&gt; Bearing FFT: [Normal] Kurtosis=2.1 OK</div>
                 <div className="animate-pulse"><span className="text-[#6B7280]">$</span> _</div>
               </div>
             </div>
