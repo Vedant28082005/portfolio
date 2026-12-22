@@ -33,7 +33,7 @@ export function ProjectsSection() {
           </h2>
         </div>
 
-        <div className="flex flex-col items-center space-y-5 sm:space-y-8">
+        <div className="flex flex-col items-center space-y-4 sm:space-y-5">
           {projects.map((project, idx) => {
             const casePath = project.slug ? `/projects/${project.slug}/` : '';
             return (
@@ -56,9 +56,17 @@ export function ProjectsSection() {
 
                 <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_15px_rgba(0,212,255,0.8)]" />
 
-                <div className="p-6 sm:p-8 md:p-10">
-                  <div className="flex items-center justify-end gap-3 mb-5 sm:mb-6 flex-wrap">
-                    <div className="flex items-center gap-2">
+                <div className="p-5 sm:p-7 md:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-3">
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F0F0FF] mb-1 break-words">
+                        {project.title}
+                      </h3>
+                      <div className="font-heading text-[#00D4FF] text-sm">
+                        {project.subtitle}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
                       {casePath && (
                         <Link to={casePath} className={actionClass}>
                           <FileText className="w-3.5 h-3.5" />
@@ -73,14 +81,7 @@ export function ProjectsSection() {
                       )}
                     </div>
                   </div>
-
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F0F0FF] mb-2">
-                    {project.title}
-                  </h3>
-                  <div className="font-heading text-[#00D4FF] text-sm mb-4">
-                    {project.subtitle}
-                  </div>
-                  <p className="font-body text-[#6B7280] text-sm sm:text-[15px] leading-relaxed max-w-2xl mb-6 sm:mb-8">
+                  <p className="font-body text-[#6B7280] text-sm sm:text-[15px] leading-relaxed max-w-2xl mb-4 sm:mb-5">
                     {project.desc}
                   </p>
 
