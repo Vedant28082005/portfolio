@@ -6,7 +6,6 @@ import { AboutSection } from './components/AboutSection';
 import { TechnicalSkillsSection } from './components/TechnicalSkillsSection';
 import { HardwareSection } from './components/HardwareSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { EngineeringJourneySection } from './components/EngineeringJourneySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -36,9 +35,6 @@ export default function App() {
       <Divider />
 
       <ProjectsSection />
-      <Divider />
-
-      <EngineeringJourneySection />
       <Divider />
 
       <ContactSection />
