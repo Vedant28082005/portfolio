@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, FileText, Download, X, Mail } from 'lucide-react';
+import { Github, Linkedin, X, Mail } from 'lucide-react';
 import { MAILTO, GITHUB, LINKEDIN, AVAILABILITY_BADGE, AVAILABILITY_TEXT } from '../site';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import profileImg from '../../imports/ChatGPT_Image_Jun_4__2026__03_57_26_PM.png';
@@ -7,7 +7,6 @@ import profileImg from '../../imports/ChatGPT_Image_Jun_4__2026__03_57_26_PM.png
 export function HeroSection() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  // Close on Escape key
   useEffect(() => {
     if (!lightboxOpen) return;
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') setLightboxOpen(false); };
@@ -15,7 +14,6 @@ export function HeroSection() {
     return () => window.removeEventListener('keydown', handler);
   }, [lightboxOpen]);
 
-  // Prevent body scroll when lightbox is open
   useEffect(() => {
     document.body.style.overflow = lightboxOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -23,176 +21,112 @@ export function HeroSection() {
 
   return (
     <>
-      {/* Profile Photo Lightbox */}
       {lightboxOpen && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4"
           onClick={() => setLightboxOpen(false)}
         >
           <button
-            className="absolute top-4 right-4 text-white bg-[#141417] border border-[#27272C] rounded-full p-2 hover:border-[#E03C45] hover:text-[#E03C45] transition-colors"
+            className="absolute top-4 right-4 text-white bg-[#C8102E] p-2 hover:bg-[#9E0B23] transition-colors"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
-          <div
-            className="relative max-w-xs sm:max-w-sm md:max-w-md w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-w-xs sm:max-w-sm md:max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <img
               src={profileImg}
               alt="Portrait of Vedant Sutariya, Embedded Systems Engineer"
-              className="w-full h-full object-cover rounded-2xl border-2 border-[#E03C45]"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>
       )}
 
-    <section className="relative min-h-screen flex items-center pt-16 pb-12 overflow-hidden">
-      {/* Background Grid Pattern */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: 'linear-gradient(to right, rgba(224,60,69, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(224,60,69, 0.05) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
+      <section className="bg-white">
+        <div className="lg:flex lg:min-h-[calc(100vh-56px)]">
+          {/* Left: identity */}
+          <div className="flex-1 flex items-center px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-16 py-14 sm:py-20 order-2 lg:order-1">
+            <div className="max-w-xl">
+              <h1 className="font-display font-extrabold text-[44px] sm:text-6xl xl:text-7xl leading-[0.95] tracking-[-0.035em] text-[#141414]">
+                Vedant<br />Sutariya
+                <span className="sr-only"> — Embedded Systems Engineer</span>
+              </h1>
+              <div className="w-16 h-[4px] bg-[#C8102E] mt-7 mb-6" />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <p className="font-display text-lg sm:text-xl font-medium text-[#C8102E]">
+                Embedded systems engineer
+              </p>
+              <p className="font-body text-lg sm:text-xl text-[#141414] leading-snug mt-1">
+                Firmware, IoT, AI and robotics.
+              </p>
 
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            <div className="space-y-4 sm:space-y-6">
-              <button
-                onClick={() => setLightboxOpen(true)}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#E03C45] cursor-pointer hover:shadow-[0_0_25px_rgba(224,60,69,0.7)] hover:scale-105 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#E03C45] focus:ring-offset-2 focus:ring-offset-[#0C0C0E]"
-                aria-label="View profile photo"
-              >
-                <ImageWithFallback src={profileImg} alt="Portrait of Vedant Sutariya, Embedded Systems Engineer" className="w-full h-full object-cover" />
-              </button>
-
-              <div>
-                <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F4F4F5] tracking-tight leading-none">
-                  VEDANT <br /> SUTARIYA
-                  <span className="sr-only"> — Embedded Systems Engineer</span>
-                </h1>
-                <div className="w-20 sm:w-24 h-[2px] bg-[#E03C45] mt-4 sm:mt-6" />
+              <div className="mt-8 border-l-[3px] border-[#C8102E] pl-4">
+                <p className="font-display font-semibold text-sm text-[#141414]">{AVAILABILITY_BADGE}</p>
+                <p className="font-body text-[15px] text-[#55555C] leading-relaxed mt-1">{AVAILABILITY_TEXT}</p>
               </div>
 
-              <div className="font-heading text-base sm:text-lg md:text-xl text-[#E03C45]">
-                Embedded Systems Engineer · AI · Robotics
-              </div>
-
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-2 font-label text-xs sm:text-sm text-[#D4D4D8] bg-[#D4D4D8]/10 border border-[#D4D4D8]/30 px-3 py-1.5 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-[#D4D4D8] animate-pulse flex-shrink-0" />
-                  {AVAILABILITY_BADGE}
+              <div className="flex flex-wrap items-center gap-3 mt-9">
+                <a
+                  href={MAILTO}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#C8102E] text-white font-display text-sm font-semibold hover:bg-[#9E0B23] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  Hire me
+                </a>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center px-5 py-3 border border-[#141414] text-[#141414] font-display text-sm font-semibold hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
+                >
+                  View resume (PDF)
+                </a>
+                <a
+                  href="/resume.pdf"
+                  download
+                  className="font-display text-sm font-medium text-[#55555C] underline underline-offset-4 hover:text-[#C8102E] transition-colors"
+                >
+                  Download
+                </a>
+                <span className="flex items-center gap-1 ml-1">
+                  <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="Vedant Sutariya on GitHub" className="p-2 text-[#55555C] hover:text-[#C8102E] transition-colors">
+                    <Github className="w-5 h-5" />
+                  </a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="Vedant Sutariya on LinkedIn" className="p-2 text-[#55555C] hover:text-[#C8102E] transition-colors">
+                    <Linkedin className="w-5 h-5" />
+                  </a>
                 </span>
-                <p className="font-body text-sm sm:text-base text-[#F4F4F5]/80 max-w-xl leading-relaxed">
-                  {AVAILABILITY_TEXT}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="font-label text-xs sm:text-sm text-[#F4F4F5] bg-[#141417] border border-[#27272C] inline-flex items-start sm:items-center px-3 sm:px-4 py-2 rounded-md max-w-full">
-                  <span className="w-2 h-2 rounded-full bg-[#C9A15B] mr-2 sm:mr-3 mt-1 sm:mt-0 flex-shrink-0" />
-                  <span className="leading-relaxed">B.Tech ICT @ PDEU · Major: ICT · Minor: Robotics</span>
-                </div>
-                <div className="font-label text-xs sm:text-sm text-[#6B7280] block mt-2">
-                  Embedded Systems · AI/ML · Robotics · IoT
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
-              <a
-                href={MAILTO}
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#E03C45] text-[#0C0C0E] font-label text-sm font-semibold rounded-md hover:bg-[#C42B35] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                Hire me
-              </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#E03C45] text-[#E03C45] font-label text-sm rounded-md hover:bg-[#E03C45]/10 transition-colors"
-              >
-                <FileText className="w-4 h-4" />
-                View Resume (PDF)
-              </a>
-              <a
-                href="/resume.pdf"
-                download
-                className="flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-[#E03C45] text-[#E03C45] font-label text-sm rounded-md hover:bg-[#E03C45]/10 transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                Download
-              </a>
-              <a
-                href={GITHUB}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Vedant Sutariya on GitHub"
-                className="flex items-center justify-center p-2.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Vedant Sutariya on LinkedIn"
-                className="flex items-center justify-center p-2.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column — Terminal */}
-          <div className="lg:col-span-5 relative w-full">
-
-            <div className="relative bg-[#141417] border border-[#E03C45] rounded-lg shadow-[inset_0_0_20px_rgba(224,60,69,0.15)] overflow-hidden">
-              {/* Terminal Header */}
-              <div className="bg-[#0F0F12] px-4 py-3 flex items-center gap-2 border-b border-[#27272C]">
-                <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                <div className="ml-4 font-label text-xs text-[#6B7280]">bash — phys-agent</div>
-              </div>
-
-              {/* Terminal Body */}
-              <div className="p-4 sm:p-6 font-heading text-xs sm:text-sm text-[#D4D4D8] leading-relaxed space-y-2 overflow-x-auto">
-                <div><span className="text-[#6B7280]">$</span> phys-agent status --verbose</div>
-                <div className="flex justify-between gap-2 min-w-0">
-                  <span className="truncate">[OK] ESP32 Node #1</span>
-                  <span className="text-white flex-shrink-0">ONLINE</span>
-                </div>
-                <div className="flex justify-between gap-2 min-w-0">
-                  <span className="truncate">[OK] RPi5 Core</span>
-                  <span className="text-white flex-shrink-0">RUNNING</span>
-                </div>
-                <div className="flex justify-between gap-2 min-w-0">
-                  <span className="truncate">[OK] TG30 LiDAR</span>
-                  <span className="text-white flex-shrink-0">SCANNING</span>
-                </div>
-                <div className="flex justify-between gap-2 min-w-0">
-                  <span className="truncate">[OK] MCP Server</span>
-                  <span className="text-white flex-shrink-0">ACTIVE</span>
-                </div>
-                <div className="text-[#E03C45] text-xs sm:text-sm break-all">&gt; Temp: 31.4°C | Humidity: 68% | eCO2: 412ppm</div>
-                <div className="text-[#E03C45] text-xs sm:text-sm">&gt; Bearing FFT: [Normal] Kurtosis=2.1 OK</div>
-                <div className="animate-pulse"><span className="text-[#6B7280]">$</span> _</div>
               </div>
             </div>
           </div>
 
+          {/* Right: red panel with portrait and facts */}
+          <div className="lg:w-[42%] bg-[#C8102E] text-white flex flex-col justify-center px-5 sm:px-8 lg:px-12 py-10 sm:py-14 order-1 lg:order-2">
+            <button
+              onClick={() => setLightboxOpen(true)}
+              className="block w-full max-w-sm mx-auto lg:mx-0 aspect-[4/5] overflow-hidden bg-[#9E0B23] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#C8102E]"
+              aria-label="View profile photo"
+            >
+              <ImageWithFallback src={profileImg} alt="Portrait of Vedant Sutariya, Embedded Systems Engineer" className="w-full h-full object-cover" />
+            </button>
+            <dl className="mt-8 max-w-sm mx-auto lg:mx-0 w-full divide-y divide-white/25 border-y border-white/25">
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="font-display text-sm text-white/75">Education</dt>
+                <dd className="font-display text-sm font-semibold text-right">B.Tech ICT, PDEU</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="font-display text-sm text-white/75">Focus</dt>
+                <dd className="font-display text-sm font-semibold text-right">Minor in Robotics</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="font-display text-sm text-white/75">Graduating</dt>
+                <dd className="font-display text-sm font-semibold text-right">2027</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }

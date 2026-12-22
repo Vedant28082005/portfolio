@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { Github, FileText } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { Block } from './Block';
 import { getProjects, DEFAULT_PROJECTS, type Project } from '../admin/projectsStore';
 
-const overlayClass = 'absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E03C45]';
+const overlayClass = 'absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]';
 const FEATURED = 4;
 const actionClass =
-  'relative z-20 flex items-center gap-2 px-3 py-1.5 border border-[#27272C] rounded-md text-[#6B7280] hover:text-[#E03C45] hover:border-[#E03C45] transition-colors font-label text-xs active:scale-95';
+  'relative z-20 inline-flex items-center gap-1 font-display text-sm font-semibold transition-colors';
 
 export function ProjectsSection() {
   // Start from defaults so server HTML and first client render match; apply admin edits after mount.
@@ -33,97 +34,70 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-16 sm:py-24 bg-[#0C0C0E]">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="mb-10 sm:mb-16 text-center">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-[#F4F4F5] inline-block border-b-2 border-[#E03C45] pb-2 shadow-[0_4px_15px_rgba(224,60,69,0.2)]">
-            PROJECTS
-          </h2>
-        </div>
+    <Block id="projects" title="Projects">
+      <div className="border-t border-[#141414]">
+        {projects.map((project, idx) => {
+          const casePath = project.slug ? `/projects/${project.slug}/` : '';
+          return (
+            <article
+              key={project.slug ?? idx}
+              className={`group relative border-b border-[#E5E2E2] py-7 sm:py-8 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
+            >
+              {/* Whole-row click target: the details page when there is one, otherwise the repo */}
+              {casePath ? (
+                <Link to={casePath} className={overlayClass} aria-label={`${project.title} project details`} />
+              ) : project.repo ? (
+                <a href={project.repo} target="_blank" rel="noreferrer" className={overlayClass} aria-label={`${project.title} on GitHub`} />
+              ) : null}
 
-        <div className="flex flex-col items-center space-y-4 sm:space-y-5">
-          {projects.map((project, idx) => {
-            const casePath = project.slug ? `/projects/${project.slug}/` : '';
-            return (
-              <div
-                key={project.slug ?? idx}
-                className={`w-full max-w-5xl bg-[#141417] border border-[#27272C] rounded-2xl overflow-hidden group relative transition-all duration-300 ${!showAll && idx >= FEATURED ? 'hidden' : ''}`}
-              >
-                {/* Whole-card click target: the details page when there is one, otherwise the repo */}
-                {casePath ? (
-                  <Link to={casePath} className={overlayClass} aria-label={`${project.title} project details`} />
-                ) : project.repo ? (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={overlayClass}
-                    aria-label={`${project.title} on GitHub`}
-                  />
-                ) : null}
+              <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#C8102E] scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-200" />
 
-                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#E03C45] opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                <div className="p-5 sm:p-7 md:p-8">
-                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-3">
-                    <div className="min-w-0">
-                      <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F4F4F5] mb-1 break-words">
-                        {project.title}
-                      </h3>
-                      <div className="font-heading text-[#E03C45] text-sm">
-                        {project.subtitle}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      {casePath && (
-                        <Link to={casePath} className={actionClass}>
-                          <FileText className="w-3.5 h-3.5" />
-                          Details
-                        </Link>
-                      )}
-                      {project.repo && (
-                        <a href={project.repo} target="_blank" rel="noreferrer" className={actionClass}>
-                          <Github className="w-3.5 h-3.5" />
-                          View Repo
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <p className="font-body text-[#6B7280] text-sm sm:text-[15px] leading-relaxed max-w-2xl mb-4 sm:mb-5">
-                    {project.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.stack.map((tech, tIdx) => (
-                      <span key={tIdx} className="font-label text-xs text-[#6B7280] border border-[#27272C] bg-[#0C0C0E] px-3 py-1 rounded-md">
-                        {tech}
-                      </span>
-                    ))}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 md:pl-5">
+                <div className="md:col-span-4 min-w-0">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#141414] group-hover:text-[#C8102E] transition-colors break-words">
+                    {project.title}
+                  </h3>
+                  <p className="font-display text-sm text-[#55555C] mt-1">{project.subtitle}</p>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="font-body text-[16px] sm:text-[17px] leading-relaxed text-[#141414]">{project.desc}</p>
+                  <p className="font-display text-[13px] text-[#55555C] mt-3">{project.stack.join(', ')}</p>
+                  <div className="flex items-center gap-5 mt-4">
+                    {casePath && (
+                      <Link to={casePath} className={`${actionClass} text-[#C8102E] hover:text-[#9E0B23]`}>
+                        Details <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noreferrer" className={`${actionClass} text-[#141414] hover:text-[#C8102E]`}>
+                        View repo <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
-            );
-          })}
-          {projects.length > FEATURED && (
-            <button
-              type="button"
-              onClick={() => {
-                const next = !showAll;
-                setShowAll(next);
-                try {
-                  sessionStorage.setItem('projects_show_all', next ? '1' : '0');
-                } catch {
-                  // ignore
-                }
-              }}
-              aria-expanded={showAll}
-              className={`${actionClass} px-5 py-2.5 text-sm`}
-            >
-              {showAll ? 'Show fewer projects' : `Show all ${projects.length} projects`}
-            </button>
-          )}
-        </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+      {projects.length > FEATURED && (
+        <button
+          type="button"
+          onClick={() => {
+            const next = !showAll;
+            setShowAll(next);
+            try {
+              sessionStorage.setItem('projects_show_all', next ? '1' : '0');
+            } catch {
+              // ignore
+            }
+          }}
+          aria-expanded={showAll}
+          className="mt-8 px-5 py-3 border border-[#C8102E] text-[#C8102E] font-display text-sm font-semibold hover:bg-[#C8102E] hover:text-white transition-colors"
+        >
+          {showAll ? 'Show fewer projects' : `Show all ${projects.length} projects`}
+        </button>
+      )}
+    </Block>
   );
 }
