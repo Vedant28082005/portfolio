@@ -1,6 +1,6 @@
 import React from 'react';
 import { Navigate, useParams } from 'react-router';
-import { ArrowLeft, Github, Mail } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, Github, Mail } from 'lucide-react';
 import { getProjectPage } from '../content/projectPages';
 import { MAILTO } from '../site';
 import { Footer } from './Footer';
@@ -17,6 +17,46 @@ function Section({ title, items }: { title: string; items: string[] }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+function Overview({ items }: { items: string[] }) {
+  return (
+    <section className="mb-8 sm:mb-10">
+      <h2 className="font-heading uppercase text-sm tracking-widest text-[#00D4FF] mb-3">Overview</h2>
+      <div className="space-y-4">
+        {items.map((t, i) => (
+          <p key={i} className={bullet}>{t}</p>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type FigureData = NonNullable<ReturnType<typeof getProjectPage>>['figure'];
+
+function Figure({ figure }: { figure: NonNullable<FigureData> }) {
+  const { nodes, flow, caption } = figure;
+  return (
+    <figure className="mb-8 sm:mb-10">
+      <div className={flow ? 'flex flex-col md:flex-row md:items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
+        {nodes.map((n, i) => (
+          <React.Fragment key={n.title}>
+            <div className="flex-1 bg-[#111118] border border-[#1E1E2E] rounded-xl p-4">
+              <div className="font-heading text-sm text-[#F0F0FF] mb-1">{n.title}</div>
+              <div className="font-body text-xs leading-relaxed text-[#6B7280]">{n.detail}</div>
+            </div>
+            {flow && i < nodes.length - 1 && (
+              <div aria-hidden="true" className="flex items-center justify-center py-1.5 md:py-0 md:px-1.5 text-[#00D4FF]">
+                <ArrowDown className="w-4 h-4 md:hidden" />
+                <ArrowRight className="w-4 h-4 hidden md:block" />
+              </div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+      <figcaption className="mt-3 font-label text-xs text-[#6B7280]">{caption}</figcaption>
+    </figure>
   );
 }
 
@@ -47,6 +87,8 @@ export function ProjectPage() {
           ))}
         </div>
 
+        <Overview items={page.overview} />
+        {page.figure && <Figure figure={page.figure} />}
         <Section title="Goal" items={page.goal} />
         <Section title="Hardware & stack" items={page.hardware} />
         <Section title="What I built" items={page.built} />
