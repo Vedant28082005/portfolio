@@ -30,7 +30,7 @@ const aiProjects = [
   },
   {
     status: 'RESEARCH',
-    statusColor: 'bg-accent',
+    statusColor: 'bg-sun',
     title: 'LLaMA FINE-TUNING EXPERIMENTS',
     subtitle: 'Open-Source LLM Adaptation',
     desc: 'Experiments with QLoRA and LoRA-based fine-tuning of open-source language models on consumer hardware. Focus on domain-specific adaptation for industrial and embedded systems contexts.',
@@ -45,7 +45,7 @@ export function AISystemsSection() {
       <div className="container mx-auto px-4 sm:px-6">
 
         <div className="mb-10 sm:mb-16 text-center">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-accent pb-2 shadow-[0_4px_15px_color-mix(in_srgb,var(--color-accent)_20%,transparent)]">
+          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-sun pb-2 shadow-[0_4px_15px_color-mix(in_srgb,var(--color-sun)_20%,transparent)]">
             AI SYSTEMS
           </h2>
           <p className="font-body text-ink-muted mt-4 text-sm sm:text-base max-w-xl mx-auto">
@@ -59,7 +59,7 @@ export function AISystemsSection() {
               key={idx}
               className="w-full max-w-5xl bg-ink-raised border border-ink-line rounded-2xl overflow-hidden group relative transition-all duration-300"
             >
-              <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-sun opacity-0 group-hover:opacity-100 transition-opacity" />
 
               <div className="p-6 sm:p-8 md:p-10">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-5 sm:mb-6">
@@ -70,7 +70,7 @@ export function AISystemsSection() {
                       {project.status}
                     </span>
                   </div>
-                  <span className="font-label text-xs text-accent border border-accent/20 bg-accent/5 px-2.5 py-1 rounded-md">
+                  <span className="font-label text-xs text-sun border border-sun/20 bg-sun/5 px-2.5 py-1 rounded-md">
                     {project.tag}
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export function AISystemsSection() {
                 <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white mb-2">
                   {project.title}
                 </h3>
-                <div className="font-heading text-accent text-sm mb-3 sm:mb-4">
+                <div className="font-heading text-sun text-sm mb-3 sm:mb-4">
                   {project.subtitle}
                 </div>
                 <p className="font-body text-ink-muted text-sm sm:text-[15px] leading-relaxed max-w-3xl mb-6 sm:mb-8">

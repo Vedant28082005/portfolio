@@ -18,7 +18,7 @@ export function ResearchInterestsSection() {
       <div className="container mx-auto px-4 sm:px-6">
 
         <div className="mb-10 sm:mb-14">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-accent pb-2">
+          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-sun pb-2">
             RESEARCH INTERESTS
           </h2>
           <p className="font-body text-ink-muted mt-4 text-base sm:text-lg">
@@ -30,11 +30,11 @@ export function ResearchInterestsSection() {
           {interests.map((item, idx) => (
             <div
               key={idx}
-              className="bg-ink-raised border border-ink-line rounded-xl p-4 sm:p-5 hover:border-accent/30 transition-colors group"
+              className="bg-ink-raised border border-ink-line rounded-xl p-4 sm:p-5 hover:border-sun/30 transition-colors group"
             >
               <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                <div className="font-label text-sm text-white group-hover:text-accent transition-colors">
+                <div className="w-1.5 h-1.5 rounded-full bg-sun flex-shrink-0" />
+                <div className="font-label text-sm text-white group-hover:text-sun transition-colors">
                   {item.label}
                 </div>
               </div>

@@ -57,11 +57,11 @@ export function ProjectsSection() {
                   <h3 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-brand group-hover:text-brand-deep transition-colors break-words">
                     {project.title}
                   </h3>
-                  <p className="font-display text-sm text-muted mt-1">{project.subtitle}</p>
+                  <p className="font-display text-sm text-body-muted mt-1">{project.subtitle}</p>
                 </div>
                 <div className="md:col-span-8">
                   <p className="font-body text-[16px] sm:text-[17px] leading-relaxed text-ink">{project.desc}</p>
-                  <p className="font-display text-[13px] text-muted mt-3">{project.stack.join(', ')}</p>
+                  <p className="font-display text-[13px] text-body-muted mt-3">{project.stack.join(', ')}</p>
                   <div className="flex items-center gap-5 mt-4">
                     {casePath && (
                       <Link to={casePath} className={`${actionClass} text-brand hover:text-brand-deep`}>

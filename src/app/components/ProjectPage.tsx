@@ -47,7 +47,7 @@ function Figure({ figure }: { figure: NonNullable<FigureData> }) {
           <React.Fragment key={n.title}>
             <div className="flex-1 bg-surface border border-line p-4">
               <div className="font-display font-semibold text-sm text-ink mb-1">{n.title}</div>
-              <div className="font-body text-[13px] leading-relaxed text-muted">{n.detail}</div>
+              <div className="font-body text-[13px] leading-relaxed text-body-muted">{n.detail}</div>
             </div>
             {flow && i < nodes.length - 1 && (
               <div aria-hidden="true" className="flex items-center justify-center py-1.5 md:py-0 md:px-1.5 text-brand">
@@ -58,7 +58,7 @@ function Figure({ figure }: { figure: NonNullable<FigureData> }) {
           </React.Fragment>
         ))}
       </div>
-      <figcaption className="mt-3 font-display text-xs text-muted">{caption}</figcaption>
+      <figcaption className="mt-3 font-display text-xs text-body-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -74,7 +74,7 @@ export function ProjectPage() {
       <main className="mx-auto max-w-3xl px-5 sm:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
         <Link
           to={{ pathname: '/', hash: '#projects' }}
-          className="inline-flex items-center gap-2 font-display text-sm font-medium text-muted hover:text-brand transition-colors mb-8"
+          className="inline-flex items-center gap-2 font-display text-sm font-medium text-body-muted hover:text-brand transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           All projects
@@ -82,7 +82,7 @@ export function ProjectPage() {
 
         <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-none text-brand mb-4">{page.title}</h1>
         <div className="w-16 h-[4px] bg-brand mb-5" />
-        <p className="font-body text-lg sm:text-xl text-muted leading-snug mb-6">{page.tagline}</p>
+        <p className="font-body text-lg sm:text-xl text-body-muted leading-snug mb-6">{page.tagline}</p>
 
         <p className="font-display text-sm text-brand font-medium mb-10">{page.stack.join(', ')}</p>
 
@@ -118,7 +118,7 @@ export function ProjectPage() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="font-display text-sm font-medium text-muted underline underline-offset-4 hover:text-brand transition-colors"
+            className="font-display text-sm font-medium text-body-muted underline underline-offset-4 hover:text-brand transition-colors"
           >
             Vedant Sutariya résumé (PDF)
           </a>

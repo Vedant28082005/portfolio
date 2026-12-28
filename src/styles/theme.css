@@ -4,11 +4,11 @@
 @theme {
   --color-brand: #1D35D8;        /* primary blue */
   --color-brand-deep: #1427A8;   /* hover and pressed state for blue */
-  --color-accent: #FFD43B;       /* yellow accent */
-  --color-accent-deep: #E8B900;  /* hover state for yellow */
+  --color-sun: #FFD43B;          /* yellow accent */
+  --color-sun-deep: #E8B900;     /* hover state for yellow */
   --color-paper: #FFFFFF;        /* white */
   --color-ink: #111111;          /* text on white and yellow */
-  --color-muted: #4A4A52;        /* secondary text on white (8.7:1) */
+  --color-body-muted: #4A4A52;   /* secondary text on white (8.8:1) */
   --color-line: #D9DDF3;         /* light borders on white */
   --color-surface: #F3F5FD;      /* very light blue panels on white */
   --color-ink-raised: #1B1B1B;   /* raised panels on ink (admin) */

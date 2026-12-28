@@ -14,7 +14,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'edge-home',
     status: 'BUILDING',
-    statusColor: 'bg-accent',
+    statusColor: 'bg-sun',
     title: 'EDGE HOME',
     subtitle: 'Multimodal LLM Agent for Smart-Home IoT',
     desc: "Minor project: a smart-home assistant that runs on local hardware instead of the cloud. A language model on a Raspberry Pi 5 handles commands, a second Pi adds voice and vision, a Jetson Nano runs YOLO, and ESP32 nodes control the devices.",
@@ -34,7 +34,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'autobot',
     status: 'BUILDING',
-    statusColor: 'bg-accent',
+    statusColor: 'bg-sun',
     title: 'AUTOBOT',
     subtitle: 'Autonomous Navigation Platform',
     desc: "A small autonomous robot that maps its surroundings. ROS2 Jazzy with a TG30 LiDAR and SLAM runs on a Raspberry Pi 5, with odometry sync and motor control via PWMA/PWMB. OpenManipulator-X arm integration is in progress.",
@@ -44,7 +44,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'homebench',
     status: 'IN PROGRESS',
-    statusColor: 'bg-accent',
+    statusColor: 'bg-sun',
     title: 'HOMEBENCH MODEL',
     subtitle: 'Fine-Tuned Smart-Home LLM',
     desc: "Qwen2.5-7B-Instruct fine-tuned with LoRA on HomeBench, an ACL 2025 smart-home instruction benchmark. The model is then quantized and benchmarked on a Raspberry Pi 5 to test edge deployment.",
@@ -54,7 +54,7 @@ export const DEFAULT_PROJECTS: Project[] = [
   {
     slug: 'sign-language-translator',
     status: 'IN PROGRESS',
-    statusColor: 'bg-accent',
+    statusColor: 'bg-sun',
     title: 'SIGN LANGUAGE TRANSLATOR',
     subtitle: 'Live ASL to Speech',
     desc: "A live American Sign Language to speech translator. It recognises whole signs as words using pretrained models, with no training from scratch, and is built on a laptop first before moving to a Raspberry Pi 5.",
@@ -123,8 +123,8 @@ export function saveProjects(projects: Project[]) {
 
 export const STATUS_OPTIONS = [
   { label: 'ACTIVE',      color: 'bg-white' },
-  { label: 'BUILDING',    color: 'bg-accent' },
-  { label: 'IN PROGRESS', color: 'bg-accent' },
+  { label: 'BUILDING',    color: 'bg-sun' },
+  { label: 'IN PROGRESS', color: 'bg-sun' },
   { label: 'SHIPPED',     color: 'bg-ink-muted' },
   { label: 'PAUSED',      color: 'bg-ink-muted' },
 ];

@@ -12,10 +12,10 @@ const devices = [
 ];
 
 const stack = [
-  { label: 'AI Agents', icon: Brain, color: 'text-accent', border: 'border-accent/30', bg: 'bg-accent/5' },
+  { label: 'AI Agents', icon: Brain, color: 'text-sun', border: 'border-sun/30', bg: 'bg-sun/5' },
   { label: 'Tool Calling', icon: GitBranch, color: 'text-white', border: 'border-white/30', bg: 'bg-white/5' },
-  { label: 'MCP Nodes', icon: Layers, color: 'text-accent', border: 'border-accent/30', bg: 'bg-accent/5' },
-  { label: 'Sensors & Devices', icon: Cpu, color: 'text-accent', border: 'border-accent/30', bg: 'bg-accent/5' },
+  { label: 'MCP Nodes', icon: Layers, color: 'text-sun', border: 'border-sun/30', bg: 'bg-sun/5' },
+  { label: 'Sensors & Devices', icon: Cpu, color: 'text-sun', border: 'border-sun/30', bg: 'bg-sun/5' },
   { label: 'Real World Actions', icon: Activity, color: 'text-white', border: 'border-white/30', bg: 'bg-white/5' },
 ];
 
@@ -25,7 +25,7 @@ export function PhysicalIntelligenceSection() {
       <div className="container mx-auto px-4 sm:px-6">
 
         <div className="mb-10 sm:mb-14">
-          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-accent pb-2">
+          <h2 className="font-heading uppercase text-3xl md:text-4xl text-white inline-block border-b-2 border-sun pb-2">
             PHYSICAL INTELLIGENCE LAB
           </h2>
           <p className="font-body text-ink-muted mt-4 text-base sm:text-lg max-w-2xl">
@@ -37,7 +37,7 @@ export function PhysicalIntelligenceSection() {
 
           {/* Architecture stack */}
           <div>
-            <div className="font-label text-xs text-accent tracking-widest mb-5 sm:mb-6 uppercase">Architecture</div>
+            <div className="font-label text-xs text-sun tracking-widest mb-5 sm:mb-6 uppercase">Architecture</div>
             <div className="space-y-1">
               {stack.map(({ label, icon: Icon, color, border, bg }, idx) => (
                 <React.Fragment key={idx}>
@@ -60,15 +60,15 @@ export function PhysicalIntelligenceSection() {
 
           {/* Devices */}
           <div>
-            <div className="font-label text-xs text-accent tracking-widest mb-5 sm:mb-6 uppercase">Devices in the Lab</div>
+            <div className="font-label text-xs text-sun tracking-widest mb-5 sm:mb-6 uppercase">Devices in the Lab</div>
             <div className="space-y-2 sm:space-y-3">
               {devices.map((device, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between bg-ink-raised border border-ink-line rounded-lg px-4 sm:px-5 py-3 sm:py-4 hover:border-accent/20 transition-colors group gap-3"
+                  className="flex items-center justify-between bg-ink-raised border border-ink-line rounded-lg px-4 sm:px-5 py-3 sm:py-4 hover:border-sun/20 transition-colors group gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="font-label text-sm text-white group-hover:text-accent transition-colors mb-0.5 truncate">
+                    <div className="font-label text-sm text-white group-hover:text-sun transition-colors mb-0.5 truncate">
                       {device.name}
                     </div>
                     <div className="font-body text-xs text-ink-muted truncate">{device.role}</div>

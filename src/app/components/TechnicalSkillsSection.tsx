@@ -11,7 +11,7 @@ const skillCategories = [
 export function TechnicalSkillsSection() {
   return (
     <Block id="skills" title="Technical skills">
-      <p className="font-body text-lg text-muted max-w-2xl mb-8">
+      <p className="font-body text-lg text-body-muted max-w-2xl mb-8">
         Full-stack engineering across AI, embedded systems, and robotics.
       </p>
       <div className="border-t border-ink">

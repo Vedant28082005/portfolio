@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
+
+.font-display { font-family: 'Archivo', system-ui, sans-serif; }
+.font-heading { font-family: 'Archivo', system-ui, sans-serif; }
+.font-label { font-family: 'Archivo', system-ui, sans-serif; }
+.font-body { font-family: 'Source Serif 4', Georgia, serif; }
+
+/* Focus: blue on white, yellow on blue or dark surfaces (both >= 3:1) */
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+[data-surface] :focus-visible, [data-surface]:focus-visible { outline-color: var(--color-sun); }
+::selection { background: var(--color-sun); color: var(--color-ink); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

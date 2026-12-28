@@ -30,15 +30,15 @@ export function AdminLogin() {
     <div data-surface="dark" className="min-h-screen bg-ink flex items-center justify-center px-4"
       style={{
         backgroundImage:
-          'linear-gradient(to right, color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px)',
+          'linear-gradient(to right, color-mix(in srgb, var(--color-sun) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-sun) 4%, transparent) 1px, transparent 1px)',
         backgroundSize: '40px 40px',
       }}
     >
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-accent bg-ink-raised mb-4">
-            <Terminal className="w-6 h-6 text-accent" />
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-sun bg-ink-raised mb-4">
+            <Terminal className="w-6 h-6 text-sun" />
           </div>
           <h1 className="font-mono font-bold text-2xl text-white tracking-tight">ADMIN ACCESS</h1>
           <p className="font-mono text-xs text-ink-muted mt-1 tracking-widest">PORTFOLIO CONTROL PANEL</p>
@@ -59,7 +59,7 @@ export function AdminLogin() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter user ID"
-                  className="w-full bg-ink border border-ink-line rounded-lg pl-10 pr-4 py-3 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent focus:shadow-[0_0_10px_color-mix(in_srgb,var(--color-accent)_15%,transparent)] transition-all"
+                  className="w-full bg-ink border border-ink-line rounded-lg pl-10 pr-4 py-3 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun focus:shadow-[0_0_10px_color-mix(in_srgb,var(--color-sun)_15%,transparent)] transition-all"
                   autoComplete="username"
                   required
                 />
@@ -78,14 +78,14 @@ export function AdminLogin() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full bg-ink border border-ink-line rounded-lg pl-10 pr-12 py-3 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent focus:shadow-[0_0_10px_color-mix(in_srgb,var(--color-accent)_15%,transparent)] transition-all"
+                  className="w-full bg-ink border border-ink-line rounded-lg pl-10 pr-12 py-3 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun focus:shadow-[0_0_10px_color-mix(in_srgb,var(--color-sun)_15%,transparent)] transition-all"
                   autoComplete="current-password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-accent transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-sun transition-colors"
                   aria-label="Toggle password visibility"
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -104,7 +104,7 @@ export function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-accent text-ink font-mono font-bold text-sm py-3 rounded-lg hover:bg-accent-deep transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+              className="w-full bg-sun text-ink font-mono font-bold text-sm py-3 rounded-lg hover:bg-sun-deep transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
             >
               {loading ? (
                 <>

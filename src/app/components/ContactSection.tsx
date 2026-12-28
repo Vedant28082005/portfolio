@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
-const link = 'inline-flex items-center gap-2 font-display text-[15px] font-medium text-white underline underline-offset-4 hover:text-accent transition-colors';
+const link = 'inline-flex items-center gap-2 font-display text-[15px] font-medium text-white underline underline-offset-4 hover:text-sun transition-colors';
 
 export function ContactSection() {
   return (
@@ -16,7 +16,7 @@ export function ContactSection() {
 
         <a
           href="mailto:vedant@vedantsutariya.com"
-          className="inline-flex items-center gap-3 mt-10 px-6 py-4 bg-accent text-ink font-display font-bold text-base sm:text-lg hover:bg-accent-deep transition-colors max-w-full"
+          className="inline-flex items-center gap-3 mt-10 px-6 py-4 bg-sun text-ink font-display font-bold text-base sm:text-lg hover:bg-sun-deep transition-colors max-w-full"
         >
           <Mail className="w-5 h-5 flex-shrink-0" />
           <span className="break-all">vedant@vedantsutariya.com</span>

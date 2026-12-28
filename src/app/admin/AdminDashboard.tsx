@@ -9,7 +9,7 @@ import { getProjects, saveProjects, STATUS_OPTIONS, type Project } from './proje
 
 const EMPTY_PROJECT: Project = {
   status: 'BUILDING',
-  statusColor: 'bg-accent',
+  statusColor: 'bg-sun',
   title: '',
   subtitle: '',
   desc: '',
@@ -101,7 +101,7 @@ export function AdminDashboard() {
     <div data-surface="dark" className="min-h-screen bg-ink text-white"
       style={{
         backgroundImage:
-          'linear-gradient(to right, color-mix(in srgb, var(--color-accent) 3%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 3%, transparent) 1px, transparent 1px)',
+          'linear-gradient(to right, color-mix(in srgb, var(--color-sun) 3%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--color-sun) 3%, transparent) 1px, transparent 1px)',
         backgroundSize: '40px 40px',
       }}
     >
@@ -109,7 +109,7 @@ export function AdminDashboard() {
       <header className="sticky top-0 z-50 bg-ink/90 backdrop-blur border-b border-ink-line">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <LayoutDashboard className="w-5 h-5 text-accent" />
+            <LayoutDashboard className="w-5 h-5 text-sun" />
             <span className="font-mono font-bold text-sm text-white tracking-wide">ADMIN PANEL</span>
             <span className="hidden sm:block font-mono text-xs text-ink-line-strong">/ Portfolio Control</span>
           </div>
@@ -121,7 +121,7 @@ export function AdminDashboard() {
               href="/"
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-xs text-ink-muted hover:text-accent transition-colors hidden sm:block"
+              className="font-mono text-xs text-ink-muted hover:text-sun transition-colors hidden sm:block"
             >
               View Site ↗
             </a>
@@ -148,7 +148,7 @@ export function AdminDashboard() {
           ].map((stat) => (
             <div key={stat.label} className="bg-ink-raised border border-ink-line rounded-xl p-4">
               <div className="font-mono text-xs text-ink-muted mb-1">{stat.label}</div>
-              <div className="font-mono font-bold text-2xl text-accent">{stat.value}</div>
+              <div className="font-mono font-bold text-2xl text-sun">{stat.value}</div>
             </div>
           ))}
         </div>
@@ -156,13 +156,13 @@ export function AdminDashboard() {
         {/* Projects Section */}
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
-            <FolderKanban className="w-5 h-5 text-accent" />
+            <FolderKanban className="w-5 h-5 text-sun" />
             <h2 className="font-mono font-bold text-lg text-white">Projects</h2>
           </div>
           <button
             onClick={startAdd}
             disabled={isAdding || editingIdx !== null}
-            className="flex items-center gap-2 px-4 py-2 bg-accent text-ink font-mono font-bold text-xs rounded-lg hover:bg-accent-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 bg-sun text-ink font-mono font-bold text-xs rounded-lg hover:bg-sun-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Project
@@ -217,7 +217,7 @@ export function AdminDashboard() {
                             href={project.repo}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-accent transition-colors"
+                            className="flex items-center gap-1 font-mono text-xs text-ink-muted hover:text-sun transition-colors"
                           >
                             <Github className="w-3 h-3" />
                             Repo ↗
@@ -225,7 +225,7 @@ export function AdminDashboard() {
                         )}
                       </div>
                       <h3 className="font-mono font-bold text-base sm:text-lg text-white truncate">{project.title}</h3>
-                      <p className="font-mono text-xs text-accent mb-1">{project.subtitle}</p>
+                      <p className="font-mono text-xs text-sun mb-1">{project.subtitle}</p>
                       <p className="font-mono text-xs text-ink-muted line-clamp-2">{project.desc}</p>
                       <div className="flex flex-wrap gap-1.5 mt-3">
                         {project.stack.map((t) => (
@@ -239,7 +239,7 @@ export function AdminDashboard() {
                       <button
                         onClick={() => startEdit(idx)}
                         disabled={isAdding || editingIdx !== null}
-                        className="p-2 border border-ink-line rounded-lg text-ink-muted hover:text-accent hover:border-accent transition-colors disabled:opacity-30"
+                        className="p-2 border border-ink-line rounded-lg text-ink-muted hover:text-sun hover:border-sun transition-colors disabled:opacity-30"
                         aria-label="Edit"
                       >
                         <Pencil className="w-4 h-4" />
@@ -315,9 +315,9 @@ interface FormProps {
 
 function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackChange, onStatusChange, onSave, onCancel }: FormProps) {
   return (
-    <div className="bg-ink-raised border border-accent/40 rounded-xl p-5 sm:p-6 mb-4">
+    <div className="bg-ink-raised border border-sun/40 rounded-xl p-5 sm:p-6 mb-4">
       <div className="flex items-center justify-between mb-5">
-        <h3 className="font-mono font-bold text-sm text-accent">
+        <h3 className="font-mono font-bold text-sm text-sun">
           {isNew ? '+ NEW PROJECT' : '✎ EDIT PROJECT'}
         </h3>
         <button onClick={onCancel} className="text-ink-muted hover:text-white transition-colors">
@@ -333,7 +333,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             value={form.title}
             onChange={(e) => onChange({ ...form, title: e.target.value })}
             placeholder="e.g. PHYSAGENT"
-            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent transition-colors"
+            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun transition-colors"
           />
         </div>
 
@@ -344,7 +344,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             value={form.subtitle}
             onChange={(e) => onChange({ ...form, subtitle: e.target.value })}
             placeholder="e.g. Embodied AI Agent Platform"
-            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent transition-colors"
+            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun transition-colors"
           />
         </div>
 
@@ -355,7 +355,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             <select
               value={form.status}
               onChange={(e) => onStatusChange(e.target.value)}
-              className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer"
+              className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm focus:outline-none focus:border-sun transition-colors appearance-none cursor-pointer"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.label} value={opt.label}>{opt.label}</option>
@@ -372,7 +372,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             value={form.repo}
             onChange={(e) => onChange({ ...form, repo: e.target.value })}
             placeholder="https://github.com/..."
-            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent transition-colors"
+            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun transition-colors"
           />
         </div>
 
@@ -384,7 +384,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             onChange={(e) => onChange({ ...form, desc: e.target.value })}
             placeholder="Describe the project..."
             rows={3}
-            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent transition-colors resize-none"
+            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun transition-colors resize-none"
           />
         </div>
 
@@ -397,7 +397,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
             value={stackInput}
             onChange={(e) => onStackChange(e.target.value)}
             placeholder="Python, FastAPI, ESP32, RPi5"
-            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-accent transition-colors"
+            className="w-full bg-ink border border-ink-line rounded-lg px-3 py-2.5 text-white font-mono text-sm placeholder-ink-line-strong focus:outline-none focus:border-sun transition-colors"
           />
           {/* Preview tags */}
           {stackInput && (
@@ -423,7 +423,7 @@ function ProjectForm({ form, stackInput, isNew, isFormValid, onChange, onStackCh
         <button
           onClick={onSave}
           disabled={!isFormValid}
-          className="flex items-center gap-2 px-5 py-2 bg-accent text-ink font-mono font-bold text-xs rounded-lg hover:bg-accent-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 px-5 py-2 bg-sun text-ink font-mono font-bold text-xs rounded-lg hover:bg-sun-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Save className="w-3.5 h-3.5" />
           {isNew ? 'Add Project' : 'Save Changes'}

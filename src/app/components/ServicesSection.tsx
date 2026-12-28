@@ -16,8 +16,8 @@ const services = [
     endpoint: 'Permanent URL — stable across restarts',
     protocol: 'Replaces ngrok · free · no expiry',
     status: 'ROUTING',
-    statusColor: 'bg-accent',
-    statusText: 'text-accent',
+    statusColor: 'bg-sun',
+    statusText: 'text-sun',
     icon: LinkIcon,
   },
   {
@@ -25,8 +25,8 @@ const services = [
     endpoint: 'vedantsutariya.com/mcp/esp32',
     protocol: 'GPIO/I2C bridge via MCP',
     status: 'STANDBY',
-    statusColor: 'bg-accent',
-    statusText: 'text-accent',
+    statusColor: 'bg-sun',
+    statusText: 'text-sun',
     icon: Activity,
   },
 ];
@@ -47,7 +47,7 @@ export function ServicesSection() {
           vedantsutariya.com — Services Running on Edge
         </p>
 
-        <div className="bg-ink border border-accent rounded-lg shadow-[inset_0_0_30px_color-mix(in_srgb,var(--color-accent)_5%,transparent)] overflow-hidden">
+        <div className="bg-ink border border-sun rounded-lg shadow-[inset_0_0_30px_color-mix(in_srgb,var(--color-sun)_5%,transparent)] overflow-hidden">
 
           {/* Terminal Header */}
           <div className="bg-ink-raised px-4 py-3 flex items-center border-b border-ink-line">
@@ -72,7 +72,7 @@ export function ServicesSection() {
                         <service.icon className="w-4 h-4 text-ink-muted flex-shrink-0" />
                         <span>{service.name}</span>
                       </div>
-                      <div className="font-label text-xs text-accent mb-1 break-all">
+                      <div className="font-label text-xs text-sun mb-1 break-all">
                         {service.endpoint}
                       </div>
                       <div className="font-label text-xs text-ink-muted">

@@ -38,7 +38,7 @@ const hardwareItems = [
 export function HardwareSection() {
   return (
     <Block title="Hardware toolkit">
-      <p className="font-body text-lg text-muted max-w-2xl mb-8">The physical layer I work with daily</p>
+      <p className="font-body text-lg text-body-muted max-w-2xl mb-8">The physical layer I work with daily</p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-10">
         {hardwareItems.map((item) => (
           <article key={item.name}>
@@ -54,7 +54,7 @@ export function HardwareSection() {
             <h3 className="font-display font-bold text-lg text-brand mt-4 pb-3 border-b-2 border-brand">{item.name}</h3>
             <div className="mt-3 space-y-1.5">
               {item.specs.map((spec) => (
-                <p key={spec} className="font-body text-[14px] leading-snug text-muted">{spec}</p>
+                <p key={spec} className="font-body text-[14px] leading-snug text-body-muted">{spec}</p>
               ))}
             </div>
             <p className="font-display text-sm font-semibold text-brand mt-3">{item.tags.join(', ')}</p>
