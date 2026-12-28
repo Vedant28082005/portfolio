@@ -1,13 +1,13 @@
 import React from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
-const link = 'inline-flex items-center gap-2 font-display text-[15px] font-medium text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors';
+const link = 'inline-flex items-center gap-2 font-display text-[15px] font-medium text-white underline underline-offset-4 hover:text-accent transition-colors';
 
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-14 bg-[#C8102E] text-white">
+    <section id="contact" data-surface="blue" className="scroll-mt-14 bg-brand text-white">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
-        <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-none">
+        <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-none text-white">
           Let's build something.
         </h2>
         <p className="font-body text-lg sm:text-xl text-white/90 max-w-xl mt-6 leading-snug">
@@ -16,7 +16,7 @@ export function ContactSection() {
 
         <a
           href="mailto:vedant@vedantsutariya.com"
-          className="inline-flex items-center gap-3 mt-10 px-6 py-4 bg-white text-[#C8102E] font-display font-bold text-base sm:text-lg hover:bg-[#141414] hover:text-white transition-colors max-w-full"
+          className="inline-flex items-center gap-3 mt-10 px-6 py-4 bg-accent text-ink font-display font-bold text-base sm:text-lg hover:bg-accent-deep transition-colors max-w-full"
         >
           <Mail className="w-5 h-5 flex-shrink-0" />
           <span className="break-all">vedant@vedantsutariya.com</span>
@@ -31,7 +31,7 @@ export function ContactSection() {
           </a>
         </div>
 
-        <p className="font-display text-sm text-white/80 mt-12 pt-6 border-t border-white/30">
+        <p className="font-display text-sm text-white/85 mt-12 pt-6 border-t border-white/30">
           Currently open to: Embedded / Firmware Internship, Full-time from 2027
         </p>
       </div>

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FFFFFF"/>
-  <rect x="800" width="400" height="630" fill="#C8102E"/>
-  <path d="M870 150h70l60 170 60-170h70L1035 480h-70L870 150z" fill="#FFFFFF"/>
-  <text x="80" y="270" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#141414" letter-spacing="-3">Vedant</text>
-  <text x="80" y="375" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#141414" letter-spacing="-3">Sutariya</text>
-  <rect x="80" y="410" width="90" height="6" fill="#C8102E"/>
-  <text x="80" y="475" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="34" fill="#C8102E">Embedded Systems Engineer</text>
-  <text x="80" y="525" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#55555C">Firmware, IoT, AI and robotics</text>
+  <rect width="1200" height="630" fill="#1D35D8"/>
+  <rect x="800" width="400" height="630" fill="#1427A8"/>
+  <path d="M870 150h70l60 170 60-170h70L1035 480h-70L870 150z" fill="#FFD43B"/>
+  <text x="80" y="270" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#FFFFFF" letter-spacing="-3">Vedant</text>
+  <text x="80" y="375" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="104" fill="#FFFFFF" letter-spacing="-3">Sutariya</text>
+  <rect x="80" y="410" width="90" height="6" fill="#FFD43B"/>
+  <text x="80" y="475" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="34" fill="#FFD43B">Embedded Systems Engineer</text>
+  <text x="80" y="525" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#FFFFFF">Firmware, IoT, AI and robotics</text>
 </svg>
