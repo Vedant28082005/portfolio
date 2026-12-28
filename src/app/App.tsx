@@ -12,7 +12,7 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[#141414] selection:bg-[#C8102E] selection:text-white">
+    <div className="min-h-screen bg-white text-ink">
       <SiteHeader />
       <main>
         <HeroSection />

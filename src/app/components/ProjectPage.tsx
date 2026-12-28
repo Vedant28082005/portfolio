@@ -7,14 +7,14 @@ import { Footer } from './Footer';
 import { SiteHeader } from './SiteHeader';
 import '../../styles/fonts.css';
 
-const bullet = 'font-body text-[#141414] text-[17px] leading-relaxed';
-const h2 = 'font-display font-bold text-xl tracking-tight text-[#141414] mb-4 pb-3 border-b-2 border-[#C8102E] inline-block';
+const bullet = 'font-body text-ink text-[17px] leading-relaxed';
+const h2 = 'font-display font-bold text-xl tracking-tight text-brand mb-4 pb-3 border-b-2 border-brand inline-block';
 
 function Section({ title, items }: { title: string; items: string[] }) {
   return (
     <section className="mb-8 sm:mb-10">
       <h2 className={h2}>{title}</h2>
-      <ul className="space-y-3 list-disc pl-5 marker:text-[#C8102E]">
+      <ul className="space-y-3 list-disc pl-5 marker:text-brand">
         {items.map((t, i) => (
           <li key={i} className={bullet}>{t}</li>
         ))}
@@ -45,12 +45,12 @@ function Figure({ figure }: { figure: NonNullable<FigureData> }) {
       <div className={flow ? 'flex flex-col md:flex-row md:items-stretch' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
         {nodes.map((n, i) => (
           <React.Fragment key={n.title}>
-            <div className="flex-1 bg-[#FBF6F6] border border-[#E5E2E2] p-4">
-              <div className="font-display font-semibold text-sm text-[#141414] mb-1">{n.title}</div>
-              <div className="font-body text-[13px] leading-relaxed text-[#55555C]">{n.detail}</div>
+            <div className="flex-1 bg-surface border border-line p-4">
+              <div className="font-display font-semibold text-sm text-ink mb-1">{n.title}</div>
+              <div className="font-body text-[13px] leading-relaxed text-muted">{n.detail}</div>
             </div>
             {flow && i < nodes.length - 1 && (
-              <div aria-hidden="true" className="flex items-center justify-center py-1.5 md:py-0 md:px-1.5 text-[#C8102E]">
+              <div aria-hidden="true" className="flex items-center justify-center py-1.5 md:py-0 md:px-1.5 text-brand">
                 <ArrowDown className="w-4 h-4 md:hidden" />
                 <ArrowRight className="w-4 h-4 hidden md:block" />
               </div>
@@ -58,7 +58,7 @@ function Figure({ figure }: { figure: NonNullable<FigureData> }) {
           </React.Fragment>
         ))}
       </div>
-      <figcaption className="mt-3 font-display text-xs text-[#55555C]">{caption}</figcaption>
+      <figcaption className="mt-3 font-display text-xs text-muted">{caption}</figcaption>
     </figure>
   );
 }
@@ -69,22 +69,22 @@ export function ProjectPage() {
   if (!page) return <Navigate to="/" replace />;
 
   return (
-    <div className="min-h-screen bg-white text-[#141414] selection:bg-[#C8102E] selection:text-white">
+    <div className="min-h-screen bg-white text-ink">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-5 sm:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
         <Link
           to={{ pathname: '/', hash: '#projects' }}
-          className="inline-flex items-center gap-2 font-display text-sm font-medium text-[#55555C] hover:text-[#C8102E] transition-colors mb-8"
+          className="inline-flex items-center gap-2 font-display text-sm font-medium text-muted hover:text-brand transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           All projects
         </Link>
 
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-none text-[#141414] mb-4">{page.title}</h1>
-        <div className="w-16 h-[4px] bg-[#C8102E] mb-5" />
-        <p className="font-body text-lg sm:text-xl text-[#55555C] leading-snug mb-6">{page.tagline}</p>
+        <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-none text-brand mb-4">{page.title}</h1>
+        <div className="w-16 h-[4px] bg-brand mb-5" />
+        <p className="font-body text-lg sm:text-xl text-muted leading-snug mb-6">{page.tagline}</p>
 
-        <p className="font-display text-sm text-[#C8102E] font-medium mb-10">{page.stack.join(', ')}</p>
+        <p className="font-display text-sm text-brand font-medium mb-10">{page.stack.join(', ')}</p>
 
         <Overview items={page.overview} />
         {page.figure && <Figure figure={page.figure} />}
@@ -95,13 +95,13 @@ export function ProjectPage() {
         {page.examples && <Section title="Example commands" items={page.examples} />}
         {page.outcome && <Section title="Status" items={page.outcome} />}
 
-        <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-[#E5E2E2]">
+        <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-line">
           {page.repo && (
             <a
               href={page.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#C8102E] text-white font-display text-sm font-semibold hover:bg-[#9E0B23] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-brand text-white font-display text-sm font-semibold hover:bg-brand-deep transition-colors"
             >
               <Github className="w-4 h-4" />
               {page.title} on GitHub
@@ -109,7 +109,7 @@ export function ProjectPage() {
           )}
           <a
             href={MAILTO}
-            className="inline-flex items-center gap-2 px-5 py-3 border border-[#141414] text-[#141414] font-display text-sm font-semibold hover:border-[#C8102E] hover:text-[#C8102E] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-brand text-white font-display text-sm font-semibold hover:bg-brand-deep transition-colors"
           >
             <Mail className="w-4 h-4" />
             Hire me
@@ -118,7 +118,7 @@ export function ProjectPage() {
             href="/resume.pdf"
             target="_blank"
             rel="noreferrer"
-            className="font-display text-sm font-medium text-[#55555C] underline underline-offset-4 hover:text-[#C8102E] transition-colors"
+            className="font-display text-sm font-medium text-muted underline underline-offset-4 hover:text-brand transition-colors"
           >
             Vedant Sutariya résumé (PDF)
           </a>

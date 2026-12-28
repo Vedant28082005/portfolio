@@ -4,8 +4,8 @@
   "description": "Embedded Systems Engineer · AI · Robotics — Portfolio of Vedant Sutariya",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#C8102E",
+  "background_color": "#1D35D8",
+  "theme_color": "#1D35D8",
   "icons": [
     {
       "src": "/favicon-16x16.png",
