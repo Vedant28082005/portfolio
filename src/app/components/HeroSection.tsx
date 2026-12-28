@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, X, Mail } from 'lucide-react';
 import { MAILTO, GITHUB, LINKEDIN, AVAILABILITY_BADGE, AVAILABILITY_TEXT } from '../site';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import profileImg from '../../imports/ChatGPT_Image_Jun_4__2026__03_57_26_PM.png';
+import profileImg from '../../imports/profile-cutout.png';
 
 export function HeroSection() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -37,7 +37,7 @@ export function HeroSection() {
             <img
               src={profileImg}
               alt="Portrait of Vedant Sutariya, Embedded Systems Engineer"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-3xl bg-brand"
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ export function HeroSection() {
           <div className="lg:w-[42%] bg-brand-deep text-white flex flex-col justify-center px-5 sm:px-8 lg:px-12 py-10 sm:py-14 order-1 lg:order-2">
             <button
               onClick={() => setLightboxOpen(true)}
-              className="block w-full max-w-sm mx-auto lg:mx-0 aspect-[4/5] overflow-hidden bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
+              className="block w-full max-w-sm mx-auto lg:mx-0 aspect-square overflow-hidden rounded-3xl bg-brand ring-2 ring-sun/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
               aria-label="View profile photo"
             >
               <ImageWithFallback src={profileImg} alt="Portrait of Vedant Sutariya, Embedded Systems Engineer" className="w-full h-full object-cover" />
