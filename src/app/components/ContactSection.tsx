@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Github, Linkedin } from 'lucide-react';
+import { Mail, Github, Linkedin, Download } from 'lucide-react';
 
 const link = 'inline-flex items-center gap-2 font-display text-[15px] font-medium text-white underline underline-offset-4 hover:text-sun transition-colors';
 
@@ -28,6 +28,9 @@ export function ContactSection() {
           </a>
           <a href="https://www.linkedin.com/in/vedant-sutariya-776268285" target="_blank" rel="noreferrer" className={link}>
             <Linkedin className="w-4 h-4" /> LinkedIn
+          </a>
+          <a href="/Vedant-Sutariya.vcf" download className={link}>
+            <Download className="w-4 h-4" /> Save contact (.vcf)
           </a>
         </div>
 
